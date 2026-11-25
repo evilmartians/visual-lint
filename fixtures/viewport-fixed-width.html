@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: fixed-width block makes the page scroll sideways</title>
+<!--
+  Expected: viewport-protrusion on pre.snippet below about 670px.
+  The cells inside the block must not be reported separately.
+-->
+<style>
+  body { margin: 16px; font: 16px/1.4 system-ui, sans-serif; }
+  .snippet { width: 640px; margin: 0; padding: 12px; box-sizing: border-box; background: #f6f8fa; }
+  .snippet span { display: inline-block; width: 300px; }
+</style>
+</head>
+<body>
+  <h1>Install</h1>
+  <p>Run the following command.</p>
+  <pre class="snippet"><span>pnpm add --save-dev</span><span>visual-lint</span></pre>
+</body>
+</html>

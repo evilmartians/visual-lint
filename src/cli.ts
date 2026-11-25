@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { range, viewportWidthAxis } from './axes/viewport-width.ts';
+import { run } from './core/run.ts';
+import type { Confidence } from './core/types.ts';
+import { builtinReporters } from './reporters/index.ts';
+import { builtinRules } from './rules/index.ts';
+import { urls } from './sources/urls.ts';
+
+const USAGE = `Usage: visual-lint [options] <url or file>...
+
+Options:
+  --format <id>            Output format: ${builtinReporters.map((r) => r.id).join(', ')} (default: agent)
+  --min-confidence <level> Report issues at or above: high, medium, low (default: high)
+  --widths <spec>          Viewport widths: min:max:step or a comma list (default: 320:1440:40)
+  --baseline-width <px>    Reference width (default: the largest tested width)
+  --rules <ids>            Comma list of rules to run (default: all)
+  -h, --help               Show this help
+
+Rules: ${builtinRules.map((rule) => rule.id).join(', ')}
+
+Exit code: 0 when no issues are reported, 1 when there are issues, 2 on a usage or runtime error.`;
+
+class UsageError extends Error {}
+
+function parseWidths(spec: string): number[] {
+  const numbers = spec.split(/[:,]/).map(Number);
+  if (numbers.length === 0 || numbers.some((n) => !Number.isInteger(n) || n <= 0)) {
+    throw new UsageError(`Invalid --widths "${spec}"`);
+  }
+  if (spec.includes(':')) {
+    if (numbers.length !== 3 || numbers[0] > numbers[1]) {
+      throw new UsageError(`Invalid --widths "${spec}": expected min:max:step`);
+    }
+    return range(numbers[0], numbers[1], numbers[2]);
+  }
+  return numbers;
+}
+
+function toUrl(input: string): string {
+  return /^[a-z][a-z0-9+.-]*:\/\//i.test(input) ? input : pathToFileURL(resolve(input)).href;
+}
+
+async function main(): Promise<number> {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      format: { type: 'string', default: 'agent' },
+      'min-confidence': { type: 'string', default: 'high' },
+      widths: { type: 'string', default: '320:1440:40' },
+      'baseline-width': { type: 'string' },
+      rules: { type: 'string' },
+      help: { type: 'boolean', short: 'h', default: false },
+    },
+  });
+
+  if (values.help) {
+    console.log(USAGE);
+    return 0;
+  }
+  if (positionals.length === 0) throw new UsageError('No URL or file given.');
+
+  const reporter = builtinReporters.find((candidate) => candidate.id === values.format);
+  if (!reporter) throw new UsageError(`Unknown --format "${values.format}"`);
+
+  const minConfidence = values['min-confidence'] as Confidence;
+  if (!['high', 'medium', 'low'].includes(minConfidence)) {
+    throw new UsageError(`Unknown --min-confidence "${minConfidence}"`);
+  }
+
+  let rules = builtinRules;
+  if (values.rules) {
+    const ids = values.rules.split(',');
+    const unknown = ids.filter((id) => !builtinRules.some((rule) => rule.id === id));
+    if (unknown.length > 0) throw new UsageError(`Unknown rule: ${unknown.join(', ')}`);
+    rules = builtinRules.filter((rule) => ids.includes(rule.id));
+  }
+
+  const widths = parseWidths(values.widths);
+  const baseline = values['baseline-width'] ? Number(values['baseline-width']) : Math.max(...widths);
+  if (!Number.isInteger(baseline) || baseline <= 0) {
+    throw new UsageError(`Invalid --baseline-width "${values['baseline-width']}"`);
+  }
+
+  const result = await run({
+    source: urls(positionals.map(toUrl)),
+    rules,
+    axes: [viewportWidthAxis({ values: widths, baseline })],
+    collectors: reporter.collectors,
+    minConfidence,
+  });
+
+  await reporter.report(result, { write: (text) => process.stdout.write(text) });
+  return result.targets.some((target) => target.issues.length > 0) ? 1 : 0;
+}
+
+try {
+  process.exitCode = await main();
+} catch (error) {
+  if (error instanceof UsageError || (error as { code?: string }).code?.startsWith('ERR_PARSE_ARGS')) {
+    console.error(`${(error as Error).message}\n\n${USAGE}`);
+  } else {
+    console.error(error);
+  }
+  process.exitCode = 2;
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: overflow that is intentional</title>
+<!--
+  Expected: no issues at the default (high) confidence threshold.
+  Every case here is overflow done on purpose. When a false positive is found
+  in the wild, add a minimal reproduction of it to this page.
+-->
+<style>
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; }
+  main { max-width: 700px; margin: 0 auto; padding: 24px; }
+  .card { position: relative; margin-bottom: 24px; padding: 16px; border: 1px solid #d0d7de; border-radius: 8px; background: #fff; }
+
+  /* 1. A badge placed on the corner, half outside the card. */
+  .badge { position: absolute; top: -10px; right: -10px; padding: 2px 8px; border-radius: 10px; background: #cf222e; color: #fff; }
+
+  /* 2. A full-bleed strip made with negative margins. Protrudes at every width. */
+  .ribbon { margin: 0 -24px; padding: 8px 24px; background: #fff8c5; }
+
+  /* 3. Wide content inside its own scroll container. */
+  .scroller { overflow-x: auto; }
+  .scroller table { width: 900px; border-collapse: collapse; }
+  .scroller td { border: 1px solid #d0d7de; padding: 4px 8px; }
+
+  /* 4. Visually hidden text for screen readers. */
+  .sr-only { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* 5. Inline code whose padding exceeds the line box vertically. */
+  .note { background: #f6f8fa; line-height: 1; }
+  .note code { padding: 6px 4px; background: #eaeef2; }
+
+  /* 6. A menu dropping below its trigger, outside the toolbar. */
+  .toolbar { position: relative; padding: 8px; background: #f6f8fa; }
+  .menu { position: absolute; top: 100%; left: 8px; width: 160px; padding: 8px; border: 1px solid #d0d7de; background: #fff; }
+  .menu a { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <span class="badge">3</span>
+    <h2>Notifications</h2>
+    <p>A badge sits on the corner of this card.</p>
+  </div>
+
+  <div class="card">
+    <p>Text above the ribbon.</p>
+    <div class="ribbon">A full-bleed ribbon wider than the card.</div>
+    <p>Text below the ribbon.</p>
+  </div>
+
+  <div class="card">
+    <div class="scroller">
+      <table><tr><td>Region</td><td>January</td><td>February</td><td>March</td><td>April</td><td>May</td></tr></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <button>Close<span class="sr-only"> the notifications panel</span></button>
+    <p class="note">Run <code>pnpm test</code> before pushing.</p>
+  </div>
+
+  <div class="toolbar">
+    <button>File</button>
+    <div class="menu"><a href="#">New</a><a href="#">Open recent document</a></div>
+  </div>
+</main>
+</body>
+</html>

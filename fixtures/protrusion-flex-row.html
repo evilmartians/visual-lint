@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: flex row item pushed out of its container</title>
+<!--
+  Expected: element-protrusion on label.viewed at narrow widths.
+  A file header laid out as a flex row. Its items shrink to their minimum
+  content width; below that the last item is pushed through the right border.
+-->
+<style>
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  .file { border: 1px solid #d0d7de; border-radius: 8px; }
+  .file-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; background: #f6f8fa;
+    border-bottom: 1px solid #d0d7de; border-radius: 8px 8px 0 0;
+  }
+  .filename { font: 600 15px/1.3 ui-monospace, Menlo, monospace; }
+  .stats { font: 600 15px/1.3 ui-monospace, Menlo, monospace; }
+  .added { color: #1a7f37; }
+  .removed { color: #cf222e; }
+  .comment, .viewed {
+    font: inherit; padding: 4px 10px; background: #fff;
+    border: 1px solid #d0d7de; border-radius: 8px;
+  }
+  .viewed { margin-left: auto; white-space: nowrap; flex-shrink: 0; }
+  .hunk { padding: 10px 12px; background: #ddf4ff; font: 15px/1.3 ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <div class="file">
+    <div class="file-header">
+      <span class="caret">▾</span>
+      <span class="filename">src/api/ orders.ts</span>
+      <span class="stats"><span class="added">+8</span> <span class="removed">−3</span></span>
+      <button class="comment">Comment on file</button>
+      <label class="viewed"><input type="checkbox"> Viewed</label>
+    </div>
+    <div class="hunk">@@ −20,9 +20,14</div>
+  </div>
+</main>
+</body>
+</html>
