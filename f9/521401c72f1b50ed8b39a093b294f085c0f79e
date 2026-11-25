@@ -1,0 +1,35 @@
+docs/architecture.md
+  s_c021d3d14519e2::t_90af973acae3e9 45-46,52
+  s_c021d3d14519e2::t_ea36db0f81354b 53
+action/install.sh
+  s_c021d3d14519e2::t_f20beca0e3efa4 1-94
+README.md
+  s_c021d3d14519e2::t_90af973acae3e9 23,29-202
+  s_c021d3d14519e2::t_e91725315ff123 203
+docs/README.md
+  s_c021d3d14519e2::t_90af973acae3e9 30
+docs/decisions/0012-github-action.md
+  s_c021d3d14519e2::t_90af973acae3e9 1-33
+action.yml
+  s_c021d3d14519e2::t_0e0be7ea7accc0 1-67
+src/cli.ts
+  s_c021d3d14519e2::t_f5eb0f0894bd47 2-3,8,17,49-65,71,87-88,113-115,121-126
+action/lint.sh
+  s_c021d3d14519e2::t_4b0e194a7f056f 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f9521401c72f1b50ed8b39a093b294f085c0f79e",
+  "prompts": {},
+  "sessions": {
+    "s_c021d3d14519e2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042495f-9ae4-42f8-ac1c-24c280cba795",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
