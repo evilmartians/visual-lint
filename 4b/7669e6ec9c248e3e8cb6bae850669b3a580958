@@ -1,0 +1,67 @@
+src/core/group.ts
+  s_37e7be46bbc770::t_7f72e7ac372b39 1-36,43-207
+  s_37e7be46bbc770::t_a1272d8dca7c5d 37-42
+docs/architecture.md
+  s_37e7be46bbc770::t_f743f0f14ec121 6,16-17,37,54,57
+src/core/aggregate.ts
+  s_37e7be46bbc770::t_26555104d40fcc 40,43
+docs/README.md
+  s_37e7be46bbc770::t_f743f0f14ec121 29
+src/reporters/agent.ts
+  s_37e7be46bbc770::t_a1272d8dca7c5d 26-37,61-62,64-65
+  s_37e7be46bbc770::t_0a202b9b6f6ac9 1,3-4,6-8,10-11,14-25,38-60,63,66-71,73,76-80,88-90,93,97-100,102,104,106-113
+src/rules/element-protrusion.ts
+  s_37e7be46bbc770::t_26555104d40fcc 33-34,42,90,97-99,110-111
+test/core.test.ts
+  s_37e7be46bbc770::t_a1272d8dca7c5d 4,6,69-167
+  s_37e7be46bbc770::t_8ada0f0110fd95 168
+README.md
+  s_37e7be46bbc770::t_f743f0f14ec121 22
+src/cli.ts
+  s_37e7be46bbc770::t_26555104d40fcc 20,56,95,99
+src/index.ts
+  s_37e7be46bbc770::t_26555104d40fcc 5
+docs/decisions/0011-grouping.md
+  s_37e7be46bbc770::t_49776e8a3aa165 1-57
+docs/rules/element-protrusion.md
+  s_37e7be46bbc770::t_f743f0f14ec121 12,19
+  s_37e7be46bbc770::t_511cd6c3a7ddc7 20
+src/rules/viewport-protrusion.ts
+  s_37e7be46bbc770::t_26555104d40fcc 26,29-30,40,45,69-70,87
+src/core/run.ts
+  s_37e7be46bbc770::t_26555104d40fcc 4,30-31,51-54,108
+src/collectors/layout.ts
+  s_37e7be46bbc770::t_a1272d8dca7c5d 45-49,51-55,69,71-73,76,98,101-103
+  s_37e7be46bbc770::t_26555104d40fcc 13-17,119,130-131,136,138-139,167,170,191-197
+docs/glossary.md
+  s_37e7be46bbc770::t_f743f0f14ec121 25-33
+docs/rules/viewport-protrusion.md
+  s_37e7be46bbc770::t_f743f0f14ec121 11,30
+docs/decisions/0008-output-and-reporters.md
+  s_37e7be46bbc770::t_f743f0f14ec121 11
+docs/decisions/0007-findings-and-confidence.md
+  s_37e7be46bbc770::t_f743f0f14ec121 13
+src/reporters/json.ts
+  s_37e7be46bbc770::t_b48ca25bbd4c09 1-21,32,34-44
+test/fixtures.test.ts
+  s_37e7be46bbc770::t_f743f0f14ec121 16,25-29,41,54-60
+  s_37e7be46bbc770::t_adbef422c28e04 61
+src/core/types.ts
+  s_37e7be46bbc770::t_26555104d40fcc 86-89,97-102,144,148-149,160-181,184-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4b7669e6ec9c248e3e8cb6bae850669b3a580958",
+  "prompts": {},
+  "sessions": {
+    "s_37e7be46bbc770": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f987c75-a5c7-44ed-a262-ec7ba92efeb1",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
