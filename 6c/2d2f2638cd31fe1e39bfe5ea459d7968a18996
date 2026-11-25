@@ -1,0 +1,99 @@
+package.json
+  s_37e7be46bbc770::t_fce3c617349fb4 1-27
+pnpm-lock.yaml
+  s_37e7be46bbc770::t_212c0aee91f837 1-944
+.gitignore
+  s_37e7be46bbc770::t_a1a37078bcc780 1
+README.md
+  s_37e7be46bbc770::t_91a2a6151cda03 1-34
+docs/README.md
+  s_37e7be46bbc770::t_25fa2509071620 1-34
+docs/architecture.md
+  s_37e7be46bbc770::t_c047cbba173730 1-78
+docs/decisions/0001-linter-not-regression-testing.md
+  s_37e7be46bbc770::t_6021a2f322754b 1-28
+docs/decisions/0002-stack.md
+  s_37e7be46bbc770::t_7062335fa5e9ad 1-24
+docs/decisions/0003-single-package.md
+  s_37e7be46bbc770::t_abfc234f118b13 1-16
+docs/decisions/0004-rules-run-on-observations.md
+  s_37e7be46bbc770::t_492e7ec9660b09 1-24
+docs/decisions/0005-axes-and-states.md
+  s_37e7be46bbc770::t_422cbc17178338 1-28
+docs/decisions/0006-rule-interface.md
+  s_37e7be46bbc770::t_d10cfd38482e7b 1-42
+docs/decisions/0007-findings-and-confidence.md
+  s_37e7be46bbc770::t_84463657c50cfd 1-32
+docs/decisions/0008-output-and-reporters.md
+  s_37e7be46bbc770::t_a485da33c19d88 1-33
+docs/decisions/0009-sources-and-targets.md
+  s_37e7be46bbc770::t_0a8e52deb59808 1-36
+docs/decisions/0010-prototype-scope.md
+  s_37e7be46bbc770::t_272c4b0d3ee175 1-33
+docs/glossary.md
+  s_37e7be46bbc770::t_973b603e3e95c0 1-37
+docs/rules/README.md
+  s_37e7be46bbc770::t_bb85ef9b60d936 1-32
+docs/rules/element-protrusion.md
+  s_37e7be46bbc770::t_4405914f0153a0 1-41
+docs/rules/viewport-protrusion.md
+  s_37e7be46bbc770::t_4c2b850ae23f49 1-30
+fixtures/intentional-overflow.html
+  s_37e7be46bbc770::t_871e064f4e0aec 1-72
+fixtures/protrusion-flex-row.html
+  s_37e7be46bbc770::t_b92603430228e1 1-47
+fixtures/viewport-fixed-width.html
+  s_37e7be46bbc770::t_647ef5d79ed088 1-22
+src/axes/viewport-width.ts
+  s_37e7be46bbc770::t_b1eb76c7e41960 1-60
+src/cli.ts
+  s_37e7be46bbc770::t_415deb11e669b1 1-108
+src/collectors/layout.ts
+  s_37e7be46bbc770::t_074ded55966a6a 1-176
+src/core/aggregate.ts
+  s_37e7be46bbc770::t_4eff379d6ca9e6 1-49
+src/core/plan.ts
+  s_37e7be46bbc770::t_c1134493a13c56 1-46
+src/core/run.ts
+  s_37e7be46bbc770::t_e5275ee9eacd30 1-121
+src/core/types.ts
+  s_37e7be46bbc770::t_8c8313c735bb62 1-174
+src/index.ts
+  s_37e7be46bbc770::t_31a651065e9768 1-12
+src/reporters/agent.ts
+  s_37e7be46bbc770::t_f81c7eae442524 1-50
+src/reporters/index.ts
+  s_37e7be46bbc770::t_d7c0e9a51d3dd4 1-8
+src/reporters/json.ts
+  s_37e7be46bbc770::t_428e6d71bfea48 1-24
+src/rules/element-protrusion.ts
+  s_37e7be46bbc770::t_e002eec47c13a9 1-121
+src/rules/index.ts
+  s_37e7be46bbc770::t_c2038ead7f22d9 1-8
+src/rules/viewport-protrusion.ts
+  s_37e7be46bbc770::t_46ab8858acf1cc 1-97
+src/sources/urls.ts
+  s_37e7be46bbc770::t_6b53fe658c49b7 1-16
+test/core.test.ts
+  s_37e7be46bbc770::t_14e13fb541e507 1-67
+test/fixtures.test.ts
+  s_37e7be46bbc770::t_4f51a0d5f06c9d 1-75
+tsconfig.json
+  s_37e7be46bbc770::t_063d36c626ba1c 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6c2d2f2638cd31fe1e39bfe5ea459d7968a18996",
+  "prompts": {},
+  "sessions": {
+    "s_37e7be46bbc770": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f987c75-a5c7-44ed-a262-ec7ba92efeb1",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
