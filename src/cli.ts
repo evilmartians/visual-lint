@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-import { resolve } from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { range, viewportWidthAxis } from './axes/viewport-width.ts';
 import { run } from './core/run.ts';
-import type { Confidence } from './core/types.ts';
+import type { Confidence, Reporter } from './core/types.ts';
 import { builtinReporters } from './reporters/index.ts';
 import { builtinRules } from './rules/index.ts';
 import { urls } from './sources/urls.ts';
@@ -13,6 +14,7 @@ const USAGE = `Usage: visual-lint [options] <url or file>...
 
 Options:
   --format <id>            Output format: ${builtinReporters.map((r) => r.id).join(', ')} (default: agent)
+  --output <id>=<file>     Also write a report in this format to a file. Repeatable.
   --min-confidence <level> Report issues at or above: high, medium, low (default: high)
   --widths <spec>          Viewport widths: min:max:step or a comma list (default: 320:1440:40)
   --baseline-width <px>    Reference width (default: the largest tested width)
@@ -44,11 +46,29 @@ function toUrl(input: string): string {
   return /^[a-z][a-z0-9+.-]*:\/\//i.test(input) ? input : pathToFileURL(resolve(input)).href;
 }
 
+function findReporter(id: string, option: string): Reporter {
+  const reporter = builtinReporters.find((candidate) => candidate.id === id);
+  if (!reporter) throw new UsageError(`Unknown ${option} format "${id}"`);
+  return reporter;
+}
+
+function parseOutput(spec: string): { reporter: Reporter; file: string } {
+  const separator = spec.indexOf('=');
+  if (separator <= 0 || separator === spec.length - 1) {
+    throw new UsageError(`Invalid --output "${spec}": expected <format>=<file>`);
+  }
+  return {
+    reporter: findReporter(spec.slice(0, separator), '--output'),
+    file: resolve(spec.slice(separator + 1)),
+  };
+}
+
 async function main(): Promise<number> {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
       format: { type: 'string', default: 'agent' },
+      output: { type: 'string', multiple: true, default: [] },
       'min-confidence': { type: 'string', default: 'high' },
       widths: { type: 'string', default: '320:1440:40' },
       'baseline-width': { type: 'string' },
@@ -64,8 +84,8 @@ async function main(): Promise<number> {
   }
   if (positionals.length === 0) throw new UsageError('No URL or file given.');
 
-  const reporter = builtinReporters.find((candidate) => candidate.id === values.format);
-  if (!reporter) throw new UsageError(`Unknown --format "${values.format}"`);
+  const reporter = findReporter(values.format, '--format');
+  const outputs = values.output.map(parseOutput);
 
   const minConfidence = values['min-confidence'] as Confidence;
   if (!['high', 'medium', 'low'].includes(minConfidence)) {
@@ -90,12 +110,20 @@ async function main(): Promise<number> {
     source: urls(positionals.map(toUrl)),
     rules,
     axes: [viewportWidthAxis({ values: widths, baseline })],
-    collectors: reporter.collectors,
+    collectors: [reporter, ...outputs.map((output) => output.reporter)].flatMap(
+      (candidate) => candidate.collectors ?? [],
+    ),
     minConfidence,
     group: !values['no-group'],
   });
 
   await reporter.report(result, { write: (text) => process.stdout.write(text) });
+  for (const output of outputs) {
+    const chunks: string[] = [];
+    await output.reporter.report(result, { write: (text) => chunks.push(text) });
+    await mkdir(dirname(output.file), { recursive: true });
+    await writeFile(output.file, chunks.join(''));
+  }
   return result.targets.some((target) => target.groups.length > 0) ? 1 : 0;
 }
 

@@ -42,10 +42,14 @@ src/
   reporters/    output formats
   cli.ts        thin wrapper over the library API
   index.ts      public API
+action.yml      GitHub Action that runs the CLI in another project's workflow
+action/         the action's install and lint scripts
 fixtures/       HTML pages with known bugs and known intentional overflows
 test/           fixture-based integration tests and unit tests
 docs/           this knowledge base
 ```
+
+The action only calls the CLI. See [decision 0012](decisions/0012-github-action.md).
 
 `core` depends on nothing else in `src`. Everything else depends on `core/types.ts`. Rules depend on collectors and axes. Nothing depends on the CLI.
 

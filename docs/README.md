@@ -27,6 +27,7 @@ visual-lint is a linter for rendered web pages. It opens a page in a real browse
 | [0009](decisions/0009-sources-and-targets.md) | A generic source of UI; a URL list is the first source |
 | [0010](decisions/0010-prototype-scope.md) | What the prototype includes and leaves out |
 | [0011](decisions/0011-grouping.md) | Issues are grouped by root cause before reporting |
+| [0012](decisions/0012-github-action.md) | The repository is a GitHub Action that lints pages served by the calling job |
 
 ## Conventions
 
