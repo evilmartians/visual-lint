@@ -22,7 +22,15 @@
 
 **Finding**: one violation of one rule in one state, usually about one element.
 
-**Issue**: all findings for the same rule and element in one target, merged. An issue records the states where it occurs, summarized per axis ("320–480px"). Issues are what gets reported.
+**Issue**: all findings for the same rule and element in one target, merged. An issue records the states where it occurs, summarized per axis ("320–480px").
+
+**Issue group**: issues that share a root cause, reported as one item. In output a group is simply called an issue.
+
+**Consequence**: an issue explained by another one, because it is about the same element or an element nested inside it, in the same states. Consequences are counted on their group and not listed.
+
+**Container** (of a finding): the element within which the problem occurs. Issues of one rule with the same container form one group.
+
+**Pattern**: an element's structural signature: the tag names of its ancestors, then its own tag and classes. Repeated components share a pattern.
 
 **Confidence**: how likely a finding is to be a real defect: `high`, `medium` or `low`. An issue takes the highest confidence among its findings.
 

@@ -13,7 +13,7 @@ afterAll(async () => {
   await browser.close();
 });
 
-async function lintFixture(name: string, minConfidence: Confidence = 'high'): Promise<Issue[]> {
+async function runFixture(name: string, minConfidence: Confidence = 'high') {
   const path = fileURLToPath(new URL(`../fixtures/${name}`, import.meta.url));
   const result = await run({
     source: urls([pathToFileURL(path).href]),
@@ -22,7 +22,11 @@ async function lintFixture(name: string, minConfidence: Confidence = 'high'): Pr
     minConfidence,
     browser,
   });
-  return result.targets[0].issues;
+  return result.targets[0];
+}
+
+async function lintFixture(name: string, minConfidence: Confidence = 'high'): Promise<Issue[]> {
+  return (await runFixture(name, minConfidence)).issues;
 }
 
 describe('protrusion-flex-row.html', () => {
@@ -34,7 +38,7 @@ describe('protrusion-flex-row.html', () => {
 
     expect(issue).toBeDefined();
     expect(issue!.confidence).toBe('high');
-    expect(issue!.related?.container.selector).toContain('div.file-header');
+    expect(issue!.container?.selector).toContain('div.file-header');
     expect(issue!.message).toMatch(/past the right edge of its container/);
     expect(issue!.where['viewport-width']).toMatch(/^320/);
     expect(issue!.states.every((state) => !state.isBaseline)).toBe(true);
@@ -46,6 +50,14 @@ describe('protrusion-flex-row.html', () => {
       .filter((i) => i.ruleId === 'element-protrusion')
       .map((i) => i.subject?.selector);
     expect(subjects.some((selector) => selector?.includes('input'))).toBe(false);
+  });
+  it('reports one group: leaving the viewport is a consequence of leaving the container', async () => {
+    const { groups } = await runFixture('protrusion-flex-row.html');
+
+    expect(groups).toHaveLength(1);
+    expect(groups[0].ruleId).toBe('element-protrusion');
+    expect(groups[0].container?.selector).toContain('div.file-header');
+    expect(groups[0].consequences.map((issue) => issue.ruleId)).toEqual(['viewport-protrusion']);
   });
 });
 

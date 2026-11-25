@@ -83,6 +83,10 @@ export interface NodeRef {
   selector: string;
   /** Short visible text, when the element has some. */
   label?: string;
+  /** Ids of the element's ancestors, nearest first. Lets grouping test nesting. */
+  ancestors?: number[];
+  /** Structural signature shared by repeated components. */
+  pattern?: string;
 }
 
 /** What a rule returns: one violation in one state. */
@@ -90,7 +94,12 @@ export interface RuleFinding {
   state: State;
   /** The element the finding is about. Absent for page-level findings. */
   subject?: NodeRef;
-  /** Other elements involved, by role, e.g. { container: … }. */
+  /**
+   * The element within which the problem occurs, e.g. the box the subject
+   * overflows. Findings of one rule in the same container are grouped.
+   */
+  container?: NodeRef;
+  /** Other elements involved, by role. */
   related?: Record<string, NodeRef>;
   /** One line stating the problem, without the element or the state. */
   message: string;
@@ -132,9 +141,12 @@ export interface Issue {
   ruleId: string;
   targetId: string;
   subject?: NodeRef;
+  container?: NodeRef;
   related?: Record<string, NodeRef>;
   /** Message of the worst finding. */
   message: string;
+  /** Magnitude of the worst finding. */
+  magnitude: number;
   /** Highest confidence among the findings. */
   confidence: Confidence;
   /** Axis id → summary of where the issue occurs along that axis. */
@@ -145,8 +157,33 @@ export interface Issue {
   findings: Finding[];
 }
 
+/**
+ * Issues that share a root cause, reported as one item.
+ * See docs/decisions/0011-grouping.md.
+ */
+export interface IssueGroup {
+  ruleId: string;
+  targetId: string;
+  /** Set when the issues were grouped by their common container. */
+  container?: NodeRef;
+  /** The issues of the worst instance, worst first. Never empty. */
+  issues: Issue[];
+  /** Issues explained by this group: on the same element or nested inside one. */
+  consequences: Issue[];
+  /** Other places with the same structure and the same problem. */
+  similar: NodeRef[];
+  confidence: Confidence;
+  /** Over every issue of every instance. */
+  where: Record<string, string>;
+  states: State[];
+  worstState: State;
+}
+
 export interface TargetResult {
   target: { id: string };
+  /** What to report. */
+  groups: IssueGroup[];
+  /** Every issue at or above the confidence threshold, ungrouped. */
   issues: Issue[];
   /** Raw data, kept for reporters that need evidence. Not serialized by default. */
   observations: Observation[];

@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import type { Browser, Page } from 'playwright';
 import { aggregate } from './aggregate.ts';
+import { group, ungrouped } from './group.ts';
 import { planStates, resolveAxes, resolveCollectors } from './plan.ts';
 import { confidenceRank } from './types.ts';
 import type {
@@ -26,6 +27,8 @@ export interface RunOptions {
   collectors?: Collector<any>[];
   /** Issues below this level are dropped. Default: "high". */
   minConfidence?: Confidence;
+  /** Merge issues that share a root cause. Default: true. */
+  group?: boolean;
   /** Reuse a browser. Otherwise one is launched and closed. */
   browser?: Browser;
 }
@@ -45,6 +48,10 @@ export async function run(options: RunOptions): Promise<RunResult> {
       result.issues = result.issues.filter(
         (issue) => confidenceRank(issue.confidence) >= confidenceRank(minConfidence),
       );
+      result.groups =
+        options.group === false
+          ? ungrouped(result.issues)
+          : group(result.issues, axes, states, rules.map((rule) => rule.id));
       targets.push(result);
     }
     return {
@@ -98,6 +105,7 @@ async function runTarget(
 
     return {
       target: { id: target.id },
+      groups: [],
       issues: aggregate(findings, axes, states),
       observations,
     };

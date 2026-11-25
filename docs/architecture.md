@@ -3,7 +3,7 @@
 ## Pipeline
 
 ```
-source → targets → [for each target] plan states → capture observations → rules → findings → aggregate → issues → reporters
+source → targets → [for each target] plan states → capture observations → rules → findings → aggregate → issues → group → issue groups → reporters
 ```
 
 1. A **source** yields **targets**. A target knows how to bring a browser page to a ready state.
@@ -13,7 +13,8 @@ source → targets → [for each target] plan states → capture observations �
 5. Each **rule** receives all observations for the target and returns **findings**.
 6. Findings for the same rule and element are merged into one **issue**, which records the states where it occurs.
 7. Issues below the confidence threshold are dropped.
-8. A **reporter** renders the result.
+8. Issues that share a root cause are merged into **issue groups**. See [decision 0011](decisions/0011-grouping.md).
+9. A **reporter** renders the groups.
 
 Terms are defined in [glossary.md](glossary.md).
 
@@ -33,7 +34,7 @@ Dependencies are expressed by import, not by a string registry. A rule imports t
 
 ```
 src/
-  core/         types, the runner, state planning, aggregation
+  core/         types, the runner, state planning, aggregation, grouping
   sources/      where UI comes from
   axes/         ways to vary the page
   collectors/   in-page data extraction
@@ -50,9 +51,10 @@ docs/           this knowledge base
 
 ## Boundaries that must hold
 
-- **Only collectors touch the page for reading.** Rules and aggregation work on plain data. See [decision 0004](decisions/0004-rules-run-on-observations.md).
+- **Only collectors touch the page for reading.** Rules, aggregation and grouping work on plain data. See [decision 0004](decisions/0004-rules-run-on-observations.md).
 - **Only axes and targets change the page.** A collector must not alter layout.
 - **Observations are serializable.** A captured run can be saved and replayed against changed rules.
+- **Rules do not decide what belongs together.** A rule reports each violating element. Grouping is a separate stage and needs only what element references carry: ancestor IDs and a structural pattern.
 - **Rules know nothing about output.** They return structured findings; wording for a particular audience belongs to reporters, apart from the one-line `message` and the rule's static `hint`.
 
 ## How a target is captured

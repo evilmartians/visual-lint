@@ -10,6 +10,7 @@ Detecting overflow is easy. The hard part is that a lot of overflow is intention
 
 - A **finding** is one violation in one state. It carries the subject element, optional related elements (such as the container), a one-line message, a rectangle in page coordinates, a magnitude, and a confidence level.
 - Confidence is `high`, `medium` or `low`.
+- A finding may also name a **container**, the element within which the problem occurs. Grouping uses it ([0011](0011-grouping.md)).
 - Findings for the same rule and subject element are merged into one **issue**. The issue records every state where it occurs, a per-axis summary, the worst finding, and the highest confidence among its findings.
 - The default threshold is `high`. Lower-confidence issues are reported only on request.
 

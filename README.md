@@ -19,6 +19,7 @@ Requires Node 24 or later. There is no build step.
 node src/cli.ts fixtures/protrusion-flex-row.html
 node src/cli.ts https://example.com --widths 320:1440:80
 node src/cli.ts page.html --format json --min-confidence medium
+node src/cli.ts page.html --no-group    # every issue separately
 node src/cli.ts --help
 ```
 

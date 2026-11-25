@@ -10,7 +10,11 @@ export interface LayoutNode {
   label: string;
   /** Border box in page coordinates. */
   rect: Rect;
-  /** Rendered, not hidden, and with a non-empty box. */
+  /** Structural signature: ancestor tags, then own tag and classes. */
+  pattern: string;
+  /** Not display: none, not hidden, not fully transparent. May have an empty box. */
+  rendered: boolean;
+  /** Rendered and with a non-empty box. */
   visible: boolean;
   display: string;
   position: string;
@@ -38,9 +42,17 @@ export interface LayoutData {
  * outside its own body.
  */
 function collectLayout(): LayoutData {
-  type Registry = { ids: WeakMap<Element, number>; next: number };
+  type Registry = {
+    ids: WeakMap<Element, number>;
+    selectors: WeakMap<Element, string>;
+    next: number;
+  };
   const holder = window as unknown as { __visualLint?: Registry };
-  const registry = (holder.__visualLint ??= { ids: new WeakMap(), next: 1 });
+  const registry = (holder.__visualLint ??= {
+    ids: new WeakMap(),
+    selectors: new WeakMap(),
+    next: 1,
+  });
 
   const idOf = (element: Element): number => {
     let id = registry.ids.get(element);
@@ -54,10 +66,14 @@ function collectLayout(): LayoutData {
   const isTransparent = (color: string): boolean =>
     color === 'transparent' || /^rgba\(.*,\s*0\)$/.test(color) || /\/\s*0\)$/.test(color);
 
+  /** The shortest path of at least two steps that matches only this element. */
   const selectorOf = (element: Element): string => {
+    const cached = registry.selectors.get(element);
+    if (cached !== undefined) return cached;
+
     const parts: string[] = [];
     let current: Element | null = element;
-    while (current && parts.length < 4) {
+    while (current && parts.length < 12) {
       if (current === document.documentElement || current === document.body) {
         if (parts.length === 0) parts.unshift(current.tagName.toLowerCase());
         break;
@@ -79,9 +95,12 @@ function collectLayout(): LayoutData {
         }
       }
       parts.unshift(part);
+      if (parts.length >= 2 && document.querySelectorAll(parts.join(' > ')).length === 1) break;
       current = parent;
     }
-    return parts.join(' > ');
+    const selector = parts.join(' > ');
+    registry.selectors.set(element, selector);
+    return selector;
   };
 
   const labelOf = (element: Element): string => {
@@ -97,7 +116,7 @@ function collectLayout(): LayoutData {
   const scrollY = window.scrollY;
   const nodes: LayoutNode[] = [];
 
-  const visit = (element: Element, parentId: number | null): void => {
+  const visit = (element: Element, parentId: number | null, tagPath: string): void => {
     if (SKIP.has(element.tagName)) return;
 
     const style = getComputedStyle(element);
@@ -108,12 +127,16 @@ function collectLayout(): LayoutData {
     });
     const sides = ['Top', 'Right', 'Bottom', 'Left'] as const;
     const id = idOf(element);
+    const tag = element.tagName.toLowerCase();
+    const ownPath = tagPath ? `${tagPath}>${tag}` : tag;
 
     nodes.push({
       id,
       parentId,
-      tag: element.tagName.toLowerCase(),
+      tag,
       selector: selectorOf(element),
+      pattern: [ownPath, ...[...element.classList].sort()].join('.'),
+      rendered,
       label: labelOf(element),
       rect: { x: box.x + scrollX, y: box.y + scrollY, width: box.width, height: box.height },
       visible: rendered && box.width > 0 && box.height > 0,
@@ -141,10 +164,10 @@ function collectLayout(): LayoutData {
 
     // An SVG is one picture: its internals are not layout.
     if (element instanceof SVGElement) return;
-    for (const child of element.children) visit(child, id);
+    for (const child of element.children) visit(child, id, ownPath);
   };
 
-  visit(document.documentElement, null);
+  visit(document.documentElement, null, '');
 
   const root = document.documentElement;
   return {
@@ -165,10 +188,13 @@ export const layout: Collector<LayoutData> = {
   collect: (page) => page.evaluate(collectLayout),
 };
 
-export function nodeRef(node: LayoutNode): NodeRef {
-  return node.label
-    ? { id: node.id, selector: node.selector, label: node.label }
-    : { id: node.id, selector: node.selector };
+export function nodeRef(node: LayoutNode, byId: Map<number, LayoutNode>): NodeRef {
+  const ancestors: number[] = [];
+  for (let id = node.parentId; id !== null; id = byId.get(id)?.parentId ?? null) ancestors.push(id);
+
+  const ref: NodeRef = { id: node.id, selector: node.selector, ancestors, pattern: node.pattern };
+  if (node.label) ref.label = node.label;
+  return ref;
 }
 
 export function indexById(data: LayoutData): Map<number, LayoutNode> {

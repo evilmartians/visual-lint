@@ -8,7 +8,7 @@ The first consumer is an AI coding agent checking UI it has just produced. Peopl
 
 ## Decision
 
-- The run produces a structured result: targets, states, issues. Reporters render it.
+- The run produces a structured result: targets, states, issue groups and the ungrouped issues. Reporters render the groups ([0011](0011-grouping.md)).
 - The first reporters are `agent` (compact text: selector, problem, where it occurs, a hint at the likely cause) and `json` (the full structured result without raw observations).
 - A reporter may declare collectors, exactly as a rule does. The runner adds them to the capture.
 

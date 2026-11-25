@@ -17,6 +17,7 @@ Options:
   --widths <spec>          Viewport widths: min:max:step or a comma list (default: 320:1440:40)
   --baseline-width <px>    Reference width (default: the largest tested width)
   --rules <ids>            Comma list of rules to run (default: all)
+  --no-group               Report every issue separately, without grouping by root cause
   -h, --help               Show this help
 
 Rules: ${builtinRules.map((rule) => rule.id).join(', ')}
@@ -52,6 +53,7 @@ async function main(): Promise<number> {
       widths: { type: 'string', default: '320:1440:40' },
       'baseline-width': { type: 'string' },
       rules: { type: 'string' },
+      'no-group': { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
@@ -90,10 +92,11 @@ async function main(): Promise<number> {
     axes: [viewportWidthAxis({ values: widths, baseline })],
     collectors: reporter.collectors,
     minConfidence,
+    group: !values['no-group'],
   });
 
   await reporter.report(result, { write: (text) => process.stdout.write(text) });
-  return result.targets.some((target) => target.issues.length > 0) ? 1 : 0;
+  return result.targets.some((target) => target.groups.length > 0) ? 1 : 0;
 }
 
 try {

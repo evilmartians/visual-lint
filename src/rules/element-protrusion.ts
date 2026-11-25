@@ -30,7 +30,8 @@ function visualContainer(node: LayoutNode, byId: Map<number, LayoutNode>): Layou
     if (isRoot(current)) return null;
     // Clipped or scrollable content is cut off, not protruding.
     if (current.overflowX !== 'visible' || current.overflowY !== 'visible') return null;
-    if (current.visible && hasVisibleEdge(current)) return current;
+    // A collapsed container still counts: its content is all outside it.
+    if (current.rendered && hasVisibleEdge(current)) return current;
     // Whatever sits in an unpainted out-of-flow box was placed on purpose.
     if (isOutOfFlow(current)) return null;
     current = current.parentId === null ? undefined : byId.get(current.parentId);
@@ -38,8 +39,7 @@ function visualContainer(node: LayoutNode, byId: Map<number, LayoutNode>): Layou
   return null;
 }
 
-function protrusions(data: LayoutData): Map<number, Protrusion> {
-  const byId = indexById(data);
+function protrusions(data: LayoutData, byId: Map<number, LayoutNode>): Map<number, Protrusion> {
   const found = new Map<number, Protrusion>();
 
   for (const node of data.nodes) {
@@ -87,15 +87,16 @@ export const elementProtrusion: Rule = {
 
   check({ observations, baseline }) {
     const baselineData = read(baseline, layout);
-    const baselineProtrusions = protrusions(baselineData);
+    const baselineProtrusions = protrusions(baselineData, indexById(baselineData));
     const visibleAtBaseline = new Set(
       baselineData.nodes.filter((node) => node.visible).map((node) => node.id),
     );
 
     const findings: RuleFinding[] = [];
     for (const observation of observations) {
-      const found =
-        observation === baseline ? baselineProtrusions : protrusions(read(observation, layout));
+      const data = read(observation, layout);
+      const byId = indexById(data);
+      const found = observation === baseline ? baselineProtrusions : protrusions(data, byId);
 
       for (const { node, container, side, amount } of found.values()) {
         const fitsAtBaseline =
@@ -106,8 +107,8 @@ export const elementProtrusion: Rule = {
 
         findings.push({
           state: observation.state,
-          subject: nodeRef(node),
-          related: { container: nodeRef(container) },
+          subject: nodeRef(node, byId),
+          container: nodeRef(container, byId),
           message: `extends ${px}px past the ${side} edge of its container`,
           confidence: fitsAtBaseline ? 'high' : 'medium',
           rect: node.rect,

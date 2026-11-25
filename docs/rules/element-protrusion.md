@@ -9,12 +9,14 @@ The motivating case: a file header laid out as a flex row. At a narrow width its
 For every visible element in every state:
 
 1. **Skip elements that are placed deliberately.** Absolutely and fixed positioned elements, and elements with a transform, are not checked.
-2. **Find the visual container.** Walk up the ancestors and stop at the first one that paints a border, a background or a shadow. The search gives up, and the element is not checked, when it reaches:
+2. **Find the visual container.** Walk up the ancestors and stop at the first one that paints a border, a background or a shadow. A container that has collapsed to zero width still counts. The search gives up, and the element is not checked, when it reaches:
    - an ancestor that clips or scrolls its overflow (the content is then cut off, not protruding; that is a different rule);
    - an absolutely or fixed positioned ancestor without a visible edge;
    - `body` or `html` (covered by [viewport-protrusion](viewport-protrusion.md)).
 3. **Compare rectangles.** The element protrudes if its box extends more than 1px past the container's border box on any side. Inline elements are checked horizontally only, because inline boxes routinely exceed their line vertically.
 4. **Report the outermost element only.** If a protruding element's ancestor, below the same container, also protrudes, only the ancestor is reported.
+
+The container is recorded on each finding, so all elements pushed out of one container are reported as one group ([decision 0011](../decisions/0011-grouping.md)).
 
 ## Confidence
 
