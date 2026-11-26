@@ -1,0 +1,56 @@
+test/loading.test.ts
+  s_f3f0f13de8d724::t_2d3df092ace6cc 1-117,127-133
+  s_f3f0f13de8d724::t_00c94a84c069fa 118-126
+docs/glossary.md
+  s_f3f0f13de8d724::t_1394a212113410 7-8
+README.md
+  s_f3f0f13de8d724::t_00c94a84c069fa 36,83
+  s_f3f0f13de8d724::t_1394a212113410 22,30-35,37,82,84
+src/core/types.ts
+  s_f3f0f13de8d724::t_b8ae1f6b511d32 18-23,189-190
+docs/decisions/0013-waiting-for-a-page.md
+  s_f3f0f13de8d724::t_1394a212113410 1-13,15,17-33
+  s_f3f0f13de8d724::t_00c94a84c069fa 14,16
+docs/decisions/0009-sources-and-targets.md
+  s_f3f0f13de8d724::t_1394a212113410 19,25
+src/core/run.ts
+  s_f3f0f13de8d724::t_b8ae1f6b511d32 83-84,109
+src/index.ts
+  s_f3f0f13de8d724::t_b8ae1f6b511d32 9
+src/reporters/json.ts
+  s_f3f0f13de8d724::t_b8ae1f6b511d32 32,34
+src/reporters/agent.ts
+  s_f3f0f13de8d724::t_b8ae1f6b511d32 95-97,102,104-106
+src/sources/urls.ts
+  s_f3f0f13de8d724::t_df298fa4c30f84 1,4-9,15-27,33,35,47-55
+  s_f3f0f13de8d724::t_00c94a84c069fa 10-14,36-46
+docs/README.md
+  s_f3f0f13de8d724::t_1394a212113410 31
+action.yml
+  s_f3f0f13de8d724::t_b8ae1f6b511d32 13-16,21-24,77,79
+  s_f3f0f13de8d724::t_00c94a84c069fa 17-20,78
+action/lint.sh
+  s_f3f0f13de8d724::t_00c94a84c069fa 26
+  s_f3f0f13de8d724::t_b8ae1f6b511d32 25,27
+docs/architecture.md
+  s_f3f0f13de8d724::t_1394a212113410 66
+src/cli.ts
+  s_f3f0f13de8d724::t_00c94a84c069fa 23,81,121-125
+  s_f3f0f13de8d724::t_b8ae1f6b511d32 11,22,24,79-80,115-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a611093e21cfb1ad423e954c8118d8d82f523f0e",
+  "prompts": {},
+  "sessions": {
+    "s_f3f0f13de8d724": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "65c91b57-38d4-4f58-bad9-57e62b30353c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
