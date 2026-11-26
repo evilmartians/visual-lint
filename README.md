@@ -201,6 +201,18 @@ Things to know:
 - **Intentional overflows are reported on every run.** There is no way to suppress an issue yet.
 - **The "After" report can still list issues.** The pull request is opened whenever Claude changed files, so that partial fixes are visible.
 
+## Use with a coding agent
+
+[skills/visual-lint-fix](skills/visual-lint-fix/SKILL.md) is a skill for Claude Code. With it the agent runs the linter on pages of a project's running app, fixes what it reports, runs it again until the report is clean, and opens a pull request with the before and after reports and with screenshots where every reported element is outlined and numbered.
+
+To install it, link it from a checkout of this repository into your skills directory:
+
+```sh
+ln -s "$PWD/skills/visual-lint-fix" ~/.claude/skills/visual-lint-fix
+```
+
+Then ask for it in a project, for example "run visual-lint on /pricing and open a PR with the fixes". The skill uses the linter of the checkout it is linked from, so that checkout needs the steps from [Setup](#setup).
+
 ## Development
 
 ```sh
