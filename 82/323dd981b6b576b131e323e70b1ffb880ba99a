@@ -1,0 +1,25 @@
+README.md
+  s_7aa98d920fa5a9::t_db673974a2078f 204-215
+skills/visual-lint-fix/SKILL.md
+  s_7aa98d920fa5a9::t_8b0cd90712c860 1-137
+skills/visual-lint-fix/scripts/annotate.mjs
+  s_7aa98d920fa5a9::t_3ce7c98679c050 1-157
+skills/visual-lint-fix/scripts/publish-shots.sh
+  s_7aa98d920fa5a9::t_53bcef22c9ace9 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82323dd981b6b576b131e323e70b1ffb880ba99a",
+  "prompts": {},
+  "sessions": {
+    "s_7aa98d920fa5a9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9b5d963-1d91-442f-b219-c519f0238236",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
