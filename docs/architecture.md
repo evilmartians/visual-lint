@@ -63,7 +63,7 @@ The action only calls the CLI. See [decision 0012](decisions/0012-github-action.
 
 ## How a target is captured
 
-The target is opened once, in the baseline state. The runner then moves the same page instance through the other states. It does not reload between states.
+The target is opened once, in the baseline state. Opening includes waiting until the page is ready; for a URL that is the load event, an idle network and optionally a selector ([decision 0013](decisions/0013-waiting-for-a-page.md)). The runner then moves the same page instance through the other states. It does not reload between states.
 
 This keeps element identity stable: the layout collector gives every element a numeric ID held in an in-page `WeakMap`, so a rule can follow one element across states. The DOM is not modified.
 
