@@ -80,7 +80,8 @@ async function runTarget(
 
     // Open in the baseline state, then move the same page through the others.
     await applyState(page, axes, states[0]);
-    await target.open(page);
+    const warnings: string[] = [];
+    await target.open(page, { warn: (message) => warnings.push(message) });
 
     const observations: Observation[] = [];
     for (const state of states) {
@@ -105,6 +106,7 @@ async function runTarget(
 
     return {
       target: { id: target.id },
+      warnings,
       groups: [],
       issues: aggregate(findings, axes, states),
       observations,

@@ -6,6 +6,7 @@ export { group } from './core/group.ts';
 export { planStates } from './core/plan.ts';
 
 export { urls } from './sources/urls.ts';
+export type { UrlsOptions } from './sources/urls.ts';
 export { range, viewportWidth, viewportWidthAxis } from './axes/viewport-width.ts';
 export { layout } from './collectors/layout.ts';
 export type { LayoutData, LayoutNode } from './collectors/layout.ts';

@@ -8,7 +8,7 @@ import { run } from './core/run.ts';
 import type { Confidence, Reporter } from './core/types.ts';
 import { builtinReporters } from './reporters/index.ts';
 import { builtinRules } from './rules/index.ts';
-import { urls } from './sources/urls.ts';
+import { DEFAULT_WAIT_TIMEOUT, urls } from './sources/urls.ts';
 
 const USAGE = `Usage: visual-lint [options] <url or file>...
 
@@ -19,6 +19,9 @@ Options:
   --widths <spec>          Viewport widths: min:max:step or a comma list (default: 320:1440:40)
   --baseline-width <px>    Reference width (default: the largest tested width)
   --rules <ids>            Comma list of rules to run (default: all)
+  --wait-for <selector>    Also wait until this CSS selector matches, on every page
+  --no-wait-idle           Do not wait for the network to go idle; for pages that keep a request open
+  --wait-timeout <ms>      Limit for each wait on a page (default: ${DEFAULT_WAIT_TIMEOUT})
   --no-group               Report every issue separately, without grouping by root cause
   -h, --help               Show this help
 
@@ -73,6 +76,9 @@ async function main(): Promise<number> {
       widths: { type: 'string', default: '320:1440:40' },
       'baseline-width': { type: 'string' },
       rules: { type: 'string' },
+      'wait-for': { type: 'string' },
+      'wait-timeout': { type: 'string' },
+      'no-wait-idle': { type: 'boolean', default: false },
       'no-group': { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
@@ -106,8 +112,17 @@ async function main(): Promise<number> {
     throw new UsageError(`Invalid --baseline-width "${values['baseline-width']}"`);
   }
 
+  const timeout = values['wait-timeout'] ? Number(values['wait-timeout']) : undefined;
+  if (timeout !== undefined && (!Number.isInteger(timeout) || timeout <= 0)) {
+    throw new UsageError(`Invalid --wait-timeout "${values['wait-timeout']}"`);
+  }
+
   const result = await run({
-    source: urls(positionals.map(toUrl)),
+    source: urls(positionals.map(toUrl), {
+      waitFor: values['wait-for'],
+      networkIdle: !values['no-wait-idle'],
+      timeout,
+    }),
     rules,
     axes: [viewportWidthAxis({ values: widths, baseline })],
     collectors: [reporter, ...outputs.map((output) => output.reporter)].flatMap(
