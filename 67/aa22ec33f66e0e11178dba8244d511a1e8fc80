@@ -1,0 +1,52 @@
+fixtures/intentional-overflow.html
+  s_3472355133cc05::t_32c9e2634d839e 39-46,78-84
+  s_3472355133cc05::t_dee7902ef2e197 85
+test/core.test.ts
+  s_3472355133cc05::t_32c9e2634d839e 151-163
+src/rules/index.ts
+  s_3472355133cc05::t_32c9e2634d839e 3,6,9
+src/rules/text-overflow.ts
+  s_3472355133cc05::t_32c9e2634d839e 1-114
+fixtures/text-overflow.html
+  s_3472355133cc05::t_32c9e2634d839e 1-42
+src/collectors/layout.ts
+  s_3472355133cc05::t_32c9e2634d839e 30-34,119-140,190
+docs/architecture.md
+  s_3472355133cc05::t_027fcf8c3fbf38 28
+src/core/group.ts
+  s_3472355133cc05::t_32c9e2634d839e 76-81,85,92,94
+src/index.ts
+  s_3472355133cc05::t_32c9e2634d839e 12
+docs/rules/README.md
+  s_3472355133cc05::t_027fcf8c3fbf38 8
+src/rules/visual-container.ts
+  s_3472355133cc05::t_32c9e2634d839e 1-29
+docs/rules/text-overflow.md
+  s_3472355133cc05::t_027fcf8c3fbf38 1-39
+docs/rules/element-protrusion.md
+  s_3472355133cc05::t_027fcf8c3fbf38 40
+docs/decisions/0011-grouping.md
+  s_3472355133cc05::t_027fcf8c3fbf38 21-22
+test/fixtures.test.ts
+  s_3472355133cc05::t_32c9e2634d839e 64-67,69-88
+  s_3472355133cc05::t_027fcf8c3fbf38 68
+  s_3472355133cc05::t_c345dccfd7f7e7 62-63
+src/rules/element-protrusion.ts
+  s_3472355133cc05::t_32c9e2634d839e 6,27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67aa22ec33f66e0e11178dba8244d511a1e8fc80",
+  "prompts": {},
+  "sessions": {
+    "s_3472355133cc05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da6a73ea-a580-44bb-85f4-910b906bbc40",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
