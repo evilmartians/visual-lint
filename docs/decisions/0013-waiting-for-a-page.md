@@ -12,7 +12,7 @@ A URL target waited only for the load event. A single-page app renders after tha
 - If the network is still busy when the wait times out, the page is measured anyway and the target's result gets a **warning**. Reporters show it.
 - `urls(list, { waitFor })` also waits until a CSS selector matches an element, attached to the DOM and not necessarily visible. If it never matches, the run fails.
 - The network wait can be turned off (`networkIdle: false`), for a page that keeps a request open and is given a selector instead. Without a selector this is the old behaviour: only the load event.
-- One timeout, 15 seconds by default, limits each of the two waits.
+- One timeout, 3 seconds by default, limits each of the two waits.
 - The CLI has `--wait-for`, `--no-wait-idle` and `--wait-timeout`; the action has the inputs `wait-for`, `wait-idle` and `wait-timeout`.
 - Measuring is limited too. Fonts get 5 seconds in total per target, then the page is measured with a warning. If a page does not respond within 30 seconds in one state, for example because a script never yields, the run fails.
 - `Target.open` receives a second argument with `warn(message)`. The runner stores the messages in `TargetResult.warnings`.
@@ -32,4 +32,4 @@ A URL target waited only for the load event. A single-page app renders after tha
 - The wait happens once, when the page is opened. Content that a page loads in response to a change of width is covered only by the per-state wait for fonts and two frames.
 - A page that renders late with no request in flight, and is run without `--wait-for`, is still measured too early, with no warning.
 - Long polling keeps the network busy; a WebSocket and server-sent events do not.
-- The limits apply per target, so a run over many long-polling pages takes 15 seconds longer for each.
+- The limits apply per target, so a run over many long-polling pages takes 3 seconds longer for each.

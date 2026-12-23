@@ -12,11 +12,11 @@ export interface UrlsOptions {
    * a page that keeps a request open, and give `waitFor` instead.
    */
   networkIdle?: boolean;
-  /** Limit for each wait, in milliseconds. Default: 15000. */
+  /** Limit for each wait, in milliseconds. Default: 3000. */
   timeout?: number;
 }
 
-export const DEFAULT_WAIT_TIMEOUT = 15_000;
+export const DEFAULT_WAIT_TIMEOUT = 3_000;
 
 /**
  * A fixed list of URLs. Each target navigates to its URL, then waits for the

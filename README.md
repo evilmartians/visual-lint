@@ -32,7 +32,7 @@ The exit code is 0 when nothing is reported, 1 when there are issues, and 2 on a
 The linter opens a page, waits for the load event and then until the network has been idle for half a second. This covers pages that render after requesting their data.
 
 - `--wait-for <selector>` also waits until the CSS selector matches an element. Use it when content appears with no request in flight, or to be sure a particular part has rendered. The selector applies to every URL of the run. If it never matches, the run fails.
-- `--wait-timeout <ms>` limits each wait. The default is 15000.
+- `--wait-timeout <ms>` limits each wait. The default is 3000.
 - A page that keeps a request open (long polling) never goes idle. It is measured when the wait times out, and the report has a warning for that page. For such a page, pass `--no-wait-idle` to skip the network wait, together with a `--wait-for` selector so the linter still knows when the page is ready.
 
 ## Use in another project's GitHub Actions
@@ -81,7 +81,7 @@ Replace the three `run` steps with whatever installs and starts your project. St
 | `widths` | `320:1440:40` | Viewport widths, as `min:max:step` or a comma list. |
 | `wait-for` | none | A CSS selector that must match on every page before it is measured. See [When a page is measured](#when-a-page-is-measured). |
 | `wait-idle` | `true` | Wait for the network to go idle. Set to `false` for pages that keep a request open, and give `wait-for`. |
-| `wait-timeout` | `15000` | Limit for each wait on a page, in milliseconds. |
+| `wait-timeout` | `3000` | Limit for each wait on a page, in milliseconds. |
 | `min-confidence` | `high` | Report issues at or above `high`, `medium` or `low`. |
 | `fail-on-issues` | `false` | Fail the step when issues are reported. A linter error always fails the step. |
 
