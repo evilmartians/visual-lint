@@ -1,0 +1,23 @@
+README.md
+  s_3472355133cc05::t_df149412b4ed3f 35,84
+docs/decisions/0013-waiting-for-a-page.md
+  s_3472355133cc05::t_16ae5a91e0c41a 15,35
+src/sources/urls.ts
+  s_3472355133cc05::t_8011d0227e31bf 15,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0509e4032d3e514b72cb91232af8c03d93972030",
+  "prompts": {},
+  "sessions": {
+    "s_3472355133cc05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da6a73ea-a580-44bb-85f4-910b906bbc40",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
