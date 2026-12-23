@@ -9,5 +9,5 @@ export { urls } from './sources/urls.ts';
 export { range, viewportWidth, viewportWidthAxis } from './axes/viewport-width.ts';
 export { layout } from './collectors/layout.ts';
 export type { LayoutData, LayoutNode } from './collectors/layout.ts';
-export { builtinRules, elementProtrusion, viewportProtrusion } from './rules/index.ts';
+export { builtinRules, elementProtrusion, textOverflow, viewportProtrusion } from './rules/index.ts';
 export { agentReporter, builtinReporters, jsonReporter } from './reporters/index.ts';

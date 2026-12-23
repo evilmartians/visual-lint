@@ -36,6 +36,14 @@
   .toolbar { position: relative; padding: 8px; background: #f6f8fa; }
   .menu { position: absolute; top: 100%; left: 8px; width: 160px; padding: 8px; border: 1px solid #d0d7de; background: #fff; }
   .menu a { display: block; }
+
+  /* 7. A counter whose line is taller than its box; the digits still fit. */
+  .counter { display: inline-block; height: 14px; padding: 0 5px; border-radius: 7px; background: #0969da; color: #fff; font-size: 13px; line-height: 14px; }
+
+  /* 8. Buttons in a narrow row: one truncates its label, one grows with it. */
+  .actions { display: flex; gap: 8px; }
+  .actions button { flex: 0 1 200px; min-width: 0; font: inherit; border: 1px solid #d0d7de; border-radius: 8px; background: #fff; }
+  .actions .truncated { height: 30px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -66,6 +74,14 @@
   <div class="toolbar">
     <button>File</button>
     <div class="menu"><a href="#">New</a><a href="#">Open recent document</a></div>
+  </div>
+
+  <div class="card">
+    <p>Unread <span class="counter">12</span></p>
+    <div class="actions">
+      <button class="truncated">Mark everything as read</button>
+      <button>Mark everything as read</button>
+    </div>
   </div>
 </main>
 </body>

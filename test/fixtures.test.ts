@@ -61,6 +61,33 @@ describe('protrusion-flex-row.html', () => {
   });
 });
 
+describe('text-overflow.html', () => {
+  it('reports each text that spills out of its box, and nothing else', async () => {
+    const issues = await lintFixture('text-overflow.html');
+    const found = issues.map((i) => [i.ruleId, i.subject?.selector, i.container?.selector]);
+    const has = (part: string) => expect.stringContaining(part);
+
+    expect(found).toHaveLength(3);
+    expect(found).toEqual(
+      expect.arrayContaining([
+        ['text-overflow', has('button.comment'), has('button.comment')],
+        ['text-overflow', has('button.viewed > span'), has('button.viewed')],
+        ['text-overflow', has('div.token'), has('div.token')],
+      ]),
+    );
+    expect(issues.every((i) => i.confidence === 'high')).toBe(true);
+  });
+
+  it('names the edge the text crosses', async () => {
+    const issues = await lintFixture('text-overflow.html');
+    const messageOf = (part: string) =>
+      issues.find((i) => i.subject?.selector.includes(part))?.message;
+    expect(messageOf('button.comment')).toMatch(/^text extends \d+px past the bottom edge of its own box$/);
+    expect(messageOf('button.viewed')).toMatch(/past the bottom edge of its container$/);
+    expect(messageOf('div.token')).toMatch(/past the right edge of its own box$/);
+  });
+});
+
 describe('viewport-fixed-width.html', () => {
   it('reports the fixed-width block once, not its children', async () => {
     const issues = await lintFixture('viewport-fixed-width.html');

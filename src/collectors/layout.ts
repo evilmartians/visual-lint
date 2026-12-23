@@ -27,6 +27,11 @@ export interface LayoutNode {
   scrollHeight: number;
   clientWidth: number;
   clientHeight: number;
+  /**
+   * The element's own text, without its descendants' text, or null.
+   * `rect` bounds every line; `lineHeight` is the height of the tallest one.
+   */
+  text: { rect: Rect; lineHeight: number } | null;
 }
 
 export interface LayoutData {
@@ -111,6 +116,28 @@ function collectLayout(): LayoutData {
     return text.length <= 60 ? text : '';
   };
 
+  const textOf = (element: Element): LayoutNode['text'] => {
+    const lines: DOMRect[] = [];
+    const range = document.createRange();
+    for (const child of element.childNodes) {
+      if (child.nodeType !== Node.TEXT_NODE || !child.nodeValue?.trim()) continue;
+      range.selectNodeContents(child);
+      lines.push(...[...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0));
+    }
+    if (lines.length === 0) return null;
+    const left = Math.min(...lines.map((r) => r.left));
+    const top = Math.min(...lines.map((r) => r.top));
+    return {
+      rect: {
+        x: left + scrollX,
+        y: top + scrollY,
+        width: Math.max(...lines.map((r) => r.right)) - left,
+        height: Math.max(...lines.map((r) => r.bottom)) - top,
+      },
+      lineHeight: Math.max(...lines.map((r) => r.height)),
+    };
+  };
+
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'BR', 'WBR', 'HEAD']);
   const scrollX = window.scrollX;
   const scrollY = window.scrollY;
@@ -160,6 +187,7 @@ function collectLayout(): LayoutData {
       scrollHeight: element.scrollHeight,
       clientWidth: element.clientWidth,
       clientHeight: element.clientHeight,
+      text: textOf(element),
     });
 
     // An SVG is one picture: its internals are not layout.
