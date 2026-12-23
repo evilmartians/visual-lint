@@ -90,19 +90,20 @@ export const agentReporter: Reporter = {
     const targets = plural(result.targets.length, 'target');
     const checked = `${result.states.length} states each, minimum confidence: ${result.minConfidence}`;
 
-    if (groups === 0) {
-      output.write(`visual-lint: no issues in ${targets} (${checked})\n`);
-      return;
-    }
     const merged = issues > groups ? `, merged from ${issues}` : '';
     output.write(
-      `visual-lint: ${plural(groups, 'issue')}${merged} in ${targets} (${checked})\n`,
+      groups === 0
+        ? `visual-lint: no issues in ${targets} (${checked})\n`
+        : `visual-lint: ${plural(groups, 'issue')}${merged} in ${targets} (${checked})\n`,
     );
 
     const usedRules = new Set<string>();
     for (const target of result.targets) {
-      if (target.groups.length === 0) continue;
+      if (target.groups.length === 0 && target.warnings.length === 0) continue;
       output.write(`\n${target.target.id}\n\n`);
+      for (const warning of target.warnings) output.write(`warning: ${warning}\n`);
+      if (target.groups.length === 0) continue;
+      if (target.warnings.length > 0) output.write('\n');
       output.write(target.groups.map(renderGroup).join('\n\n') + '\n');
       for (const group of target.groups) usedRules.add(group.ruleId);
     }

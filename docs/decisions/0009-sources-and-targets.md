@@ -16,13 +16,13 @@ interface Source {
 
 interface Target {
   id: string;
-  open(page: Page): Promise<void>;
+  open(page: Page, context: OpenContext): Promise<void>;
 }
 ```
 
 - A source enumerates targets.
 - A target is anything that can bring a browser page to a ready state. The runner knows nothing about URLs.
-- The first source is `urls([...])`. Its targets navigate to the URL and wait for the load event and for fonts.
+- The first source is `urls([...])`. Its targets navigate to the URL and wait for the load event, and since [0013](0013-waiting-for-a-page.md) for the network to go idle.
 - The CLI accepts URLs and local file paths; paths are converted to `file://` URLs.
 
 ## Why

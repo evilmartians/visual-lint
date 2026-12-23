@@ -10,6 +10,18 @@ inputs:
     description: 'Viewport widths: min:max:step or a comma list. Default: the CLI default.'
     required: false
     default: ''
+  wait-for:
+    description: A CSS selector that must match on every page before it is measured, for pages that render after loading data.
+    required: false
+    default: ''
+  wait-idle:
+    description: Wait for the network to go idle before measuring a page. Set to false for pages that keep a request open, and give wait-for instead.
+    required: false
+    default: 'true'
+  wait-timeout:
+    description: 'Limit for each wait on a page, in milliseconds. Default: the CLI default.'
+    required: false
+    default: ''
   min-confidence:
     description: 'Report issues at or above this level: high, medium or low.'
     required: false
@@ -62,6 +74,9 @@ runs:
         NODE: ${{ steps.install.outputs.node }}
         INPUT_URLS: ${{ inputs.urls }}
         INPUT_WIDTHS: ${{ inputs.widths }}
+        INPUT_WAIT_FOR: ${{ inputs.wait-for }}
+        INPUT_WAIT_IDLE: ${{ inputs.wait-idle }}
+        INPUT_WAIT_TIMEOUT: ${{ inputs.wait-timeout }}
         INPUT_MIN_CONFIDENCE: ${{ inputs.min-confidence }}
         INPUT_FAIL_ON_ISSUES: ${{ inputs.fail-on-issues }}
       run: '"${{ github.action_path }}/action/lint.sh"'

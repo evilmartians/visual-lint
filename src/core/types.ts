@@ -15,7 +15,12 @@ export interface Target {
   /** Unique within a run and meaningful in a report. */
   id: string;
   /** Brings the page to a ready state. Called once, in the baseline state. */
-  open(page: Page): Promise<void>;
+  open(page: Page, context: OpenContext): Promise<void>;
+}
+
+export interface OpenContext {
+  /** Records a doubt about the result, e.g. that the page may not be ready. */
+  warn(message: string): void;
 }
 
 export interface Source {
@@ -181,6 +186,8 @@ export interface IssueGroup {
 
 export interface TargetResult {
   target: { id: string };
+  /** Reasons to doubt this target's result. Shown by reporters. */
+  warnings: string[];
   /** What to report. */
   groups: IssueGroup[];
   /** Every issue at or above the confidence threshold, ungrouped. */

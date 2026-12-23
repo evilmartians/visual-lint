@@ -29,8 +29,9 @@ export const jsonReporter: Reporter = {
       axes: result.axes,
       states: result.states,
       minConfidence: result.minConfidence,
-      targets: result.targets.map(({ target, groups, issues }) => ({
+      targets: result.targets.map(({ target, warnings, groups, issues }) => ({
         target,
+        warnings,
         issueCount: issues.length,
         groups: groups.map((group) => ({
           ruleId: group.ruleId,

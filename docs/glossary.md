@@ -4,6 +4,8 @@
 
 **Target**: one piece of UI to check. A target has an ID and an `open(page)` function that brings a browser page to a ready state. For a URL target that is a navigation; later it could include logging in or clicking through to a screen.
 
+**Warning**: a reason to doubt a target's result, recorded while the target is opened. Example: the network was still busy when the wait for it timed out. Reporters show warnings next to the target.
+
 **Axis**: a dimension along which the page's state can vary, such as viewport width, text scale or colour scheme. An axis has a baseline value, a list of values to test, and a function that applies a value to the page.
 
 **State**: one value for every axis in the run. Example: viewport width 400px, with every other axis at its baseline.
