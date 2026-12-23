@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: text spilling out of its box</title>
+<!--
+  Expected: text-overflow, at narrow widths, on
+  - button.comment: its label wraps, but the button has a fixed height;
+  - the span in button.viewed: the same, with the label in an inline element;
+  - div.token: a long word wider than its box.
+  The boxes themselves stay inside their containers, so element-protrusion
+  must not report anything.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/20px system-ui, sans-serif; }
+  main { padding: 16px; }
+  .file { border: 1px solid #d0d7de; border-radius: 8px; }
+  .file-header { display: flex; align-items: center; gap: 8px; padding: 10px; background: #f6f8fa; }
+  .filename { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .file-header button {
+    height: 29px; padding: 0 8px; font: inherit; background: #fff;
+    border: 1px solid #d0d7de; border-radius: 8px;
+  }
+  .token { width: 25%; margin: 16px 0; padding: 8px; border: 1px solid #d0d7de; }
+</style>
+</head>
+<body>
+<main>
+  <div class="file">
+    <div class="file-header">
+      <span class="filename">src/components/review/file-header/FileHeaderActions.tsx</span>
+      <span class="stats">+161 −0</span>
+      <button class="comment">Comment on file</button>
+      <button class="viewed"><span>Mark as viewed</span></button>
+    </div>
+  </div>
+  <div class="token">visual_lint_example_identifier</div>
+</main>
+</body>
+</html>

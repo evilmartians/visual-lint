@@ -5,6 +5,7 @@
 | Rule | Kind | Axes | Collectors | Detects |
 |---|---|---|---|---|
 | [element-protrusion](element-protrusion.md) | Comparative | viewport-width | layout | An in-flow element extending past the edge of its visual container |
+| [text-overflow](text-overflow.md) | Comparative | viewport-width | layout | Text spilling out of the box it is drawn in, such as a wrapped label in a fixed-height button |
 | [viewport-protrusion](viewport-protrusion.md) | Comparative | viewport-width | layout | The page scrolling sideways, and the element that causes it |
 
 ## Candidates
@@ -13,7 +14,6 @@ These are ideas, not commitments. Each names the data it would need.
 
 | Rule | Kind | Needs | Check |
 |---|---|---|---|
-| Text overflow | Comparative | layout (scroll sizes, already collected) | A visual container whose own text is wider than it, with visible overflow |
 | Clipped content | Invariant | layout | Content cut off by `overflow: hidden` with no ellipsis and no way to scroll |
 | Unintended scrollbar | Invariant | layout | A scrollable element whose content overflows by only a few pixels, or scrolls on an axis where nothing useful is hidden |
 | Collision | Comparative | layout | Sibling elements that overlap in one state and not in the baseline |
