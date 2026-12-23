@@ -37,7 +37,7 @@ These cases are in `fixtures/intentional-overflow.html`.
 
 ## Known gaps
 
-- **Text overflowing directly.** A long word wider than its box has no element of its own to measure. The layout collector already records scroll sizes, so a text-overflow rule can cover this.
+- **Text overflowing directly.** Text wider or taller than its box has no element of its own to measure. [text-overflow](text-overflow.md) covers this.
 - **A defect present at the baseline width** is reported at medium and hidden by default.
 - **Protrusion in two steps.** If an element overflows an unpainted wrapper, and the wrapper sits inside a painted card, the element is compared with the card. This is the intended behaviour, but it means the reported container may be several levels up.
 - **Transforms** are skipped entirely, including elements that are merely animated into place.

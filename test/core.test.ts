@@ -148,6 +148,19 @@ describe('group', () => {
     expect(groups).toHaveLength(2);
   });
 
+  it('keeps an issue that occurs in states the other issue on its element does not cover', () => {
+    const groups = group(
+      [
+        issue('element-protrusion', buttonA, [320], 10, toolbar),
+        issue('text-overflow', buttonA, [320, 400], 5, buttonA),
+      ],
+      [width],
+      states,
+      ['element-protrusion', 'text-overflow'],
+    );
+    expect(groups.map((g) => g.ruleId).sort()).toEqual(['element-protrusion', 'text-overflow']);
+  });
+
   it('collapses the same problem in repeated components', () => {
     const card = (id: number) => node(id, [1], 'html>body>section.card');
     const title = (id: number, parent: number) => node(id, [parent, 1], 'html>body>section>h2');

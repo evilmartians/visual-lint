@@ -73,23 +73,25 @@ function absorbConsequences(
 
   for (const issue of issues) {
     if (!issue.subject) continue;
+    const own = states.get(issue)!;
+    /** Whether the other issue occurs in every state this one occurs in. */
+    const covers = (other: Issue) => {
+      const theirs = states.get(other)!;
+      return [...own].every((id) => theirs.has(id));
+    };
 
     // Another rule's issue on the same element.
     const sameElement = (bySubject.get(issue.subject.id) ?? []).find(
-      (other) => other !== issue && isPrimaryOver(other, issue),
+      (other) => other !== issue && isPrimaryOver(other, issue) && covers(other),
     );
     if (sameElement) {
       absorber.set(issue, sameElement);
       continue;
     }
 
-    // An issue on an ancestor that covers every state this one occurs in.
-    const own = states.get(issue)!;
+    // An issue on an ancestor.
     for (const ancestorId of [...(issue.subject.ancestors ?? [])].reverse()) {
-      const outer = (bySubject.get(ancestorId) ?? []).find((other) => {
-        const theirs = states.get(other)!;
-        return [...own].every((id) => theirs.has(id));
-      });
+      const outer = (bySubject.get(ancestorId) ?? []).find(covers);
       if (outer) {
         absorber.set(issue, outer);
         break;

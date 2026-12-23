@@ -18,8 +18,8 @@ A report of 205 items is not usable by an agent or a person.
 A grouping stage runs after aggregation and the confidence filter, and before reporting. It turns issues into **issue groups**, which are what reporters render. It works in three steps, in this order:
 
 1. **Consequences.** An issue becomes a consequence of another issue when
-   - both are about the same element (the one that names a container is primary, then rule order decides), or
-   - its element is nested inside the other issue's element, and it occurs only in states where the other issue also occurs.
+   - both are about the same element (the one that names a container is primary, then rule order decides), or its element is nested inside the other issue's element; and
+   - it occurs only in states where the other issue also occurs. (Amended 2026-12-23: this first applied to nested elements only, which hid a button's text overflow at widths where the button itself did not protrude.)
 
    Consequences are kept on the group and summarized as a count, not listed.
 2. **Container.** Issues of the same rule that name the same container form one group. The group is about the container; its issues are listed worst first.

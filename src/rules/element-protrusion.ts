@@ -3,6 +3,7 @@ import { indexById, layout, nodeRef } from '../collectors/layout.ts';
 import type { LayoutData, LayoutNode } from '../collectors/layout.ts';
 import { read } from '../core/types.ts';
 import type { Rule, RuleFinding } from '../core/types.ts';
+import { isOutOfFlow, isRoot, visualContainer } from './visual-container.ts';
 
 // Heuristics and known gaps: docs/rules/element-protrusion.md
 
@@ -18,33 +19,13 @@ interface Protrusion {
   amount: number;
 }
 
-const isRoot = (node: LayoutNode) => node.tag === 'html' || node.tag === 'body';
-const isOutOfFlow = (node: LayoutNode) => node.position === 'absolute' || node.position === 'fixed';
-const hasVisibleEdge = (node: LayoutNode) =>
-  node.paints.border || node.paints.background || node.paints.shadow;
-
-/** The nearest ancestor with a visible edge, or null if protrusion cannot show. */
-function visualContainer(node: LayoutNode, byId: Map<number, LayoutNode>): LayoutNode | null {
-  let current = node.parentId === null ? undefined : byId.get(node.parentId);
-  while (current) {
-    if (isRoot(current)) return null;
-    // Clipped or scrollable content is cut off, not protruding.
-    if (current.overflowX !== 'visible' || current.overflowY !== 'visible') return null;
-    // A collapsed container still counts: its content is all outside it.
-    if (current.rendered && hasVisibleEdge(current)) return current;
-    // Whatever sits in an unpainted out-of-flow box was placed on purpose.
-    if (isOutOfFlow(current)) return null;
-    current = current.parentId === null ? undefined : byId.get(current.parentId);
-  }
-  return null;
-}
-
 function protrusions(data: LayoutData, byId: Map<number, LayoutNode>): Map<number, Protrusion> {
   const found = new Map<number, Protrusion>();
 
   for (const node of data.nodes) {
     if (!node.visible || isRoot(node) || isOutOfFlow(node) || node.transformed) continue;
-    const container = visualContainer(node, byId);
+    const parent = node.parentId === null ? undefined : byId.get(node.parentId);
+    const container = visualContainer(parent, byId);
     if (!container) continue;
 
     const a = node.rect;

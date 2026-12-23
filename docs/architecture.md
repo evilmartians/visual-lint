@@ -25,7 +25,7 @@ Terms are defined in [glossary.md](glossary.md).
 | Source | `targets()` returns a list of targets | `src/sources/` | `urls` |
 | Axis | `baseline`, `values`, `apply(page, value)`, `summarize()` | `src/axes/` | `viewport-width` |
 | Collector | `collect(page)` returns serializable data | `src/collectors/` | `layout` |
-| Rule | `collectors`, `axes`, `check(context)` returns findings | `src/rules/` | `element-protrusion`, `viewport-protrusion` |
+| Rule | `collectors`, `axes`, `check(context)` returns findings | `src/rules/` | `element-protrusion`, `text-overflow`, `viewport-protrusion` |
 | Reporter | `collectors` (optional), `report(result, output)` | `src/reporters/` | `agent`, `json` |
 
 Dependencies are expressed by import, not by a string registry. A rule imports the collector and axis objects it needs and lists them; the runner collects the union. This keeps the data a rule reads fully typed.
