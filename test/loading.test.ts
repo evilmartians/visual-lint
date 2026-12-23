@@ -28,6 +28,15 @@ const PAGES: Record<string, string> = {
   '/timer': page(`new Promise((resolve) => setTimeout(resolve, ${DATA_DELAY}))`),
   // Renders at once, but keeps a request open forever, like long polling.
   '/polling': page(`(fetch('/hang'), Promise.resolve())`),
+  // Starts loading a font after load, and the font never arrives.
+  '/font': page(`new Promise((resolve) => addEventListener('load', () => setTimeout(() => {
+    const font = new FontFace('Late', 'url(/hang)');
+    document.fonts.add(font);
+    font.load();
+    resolve();
+  }, 50)))`),
+  // A script that never yields once the page has loaded.
+  '/frozen': page(`(addEventListener('load', () => setTimeout(() => { for (;;); }, 200)), Promise.resolve())`),
 };
 
 let browser: Browser;
@@ -61,11 +70,12 @@ afterAll(async () => {
   await new Promise((resolve) => server.close(resolve));
 });
 
-function lint(path: string, options?: UrlsOptions): Promise<RunResult> {
+function lint(path: string, options?: UrlsOptions, stateTimeout?: number): Promise<RunResult> {
   return run({
     source: urls([origin + path], options),
     rules: builtinRules,
     axes: [viewportWidthAxis({ values: range(320, 1440, 80), baseline: 1440 })],
+    stateTimeout,
     browser,
   });
 }
@@ -129,5 +139,18 @@ describe('a page whose network never goes idle', () => {
 
     expect(await render(result, agentReporter)).toMatch(/warning: .*network was still busy/);
     expect(JSON.parse(await render(result, jsonReporter)).targets[0].warnings).toHaveLength(1);
+  });
+});
+
+describe('a page that would otherwise hang the run', () => {
+  it('is measured with a warning when a font never arrives', { timeout: 20_000 }, async () => {
+    const result = await lint('/font', { timeout: 500 });
+
+    expect(toolbarWidths(result)).toBe('320–640px');
+    expect(result.targets[0].warnings).toContainEqual(expect.stringMatching(/fonts were still loading/));
+  });
+
+  it('fails when the page stops responding', { timeout: 20_000 }, async () => {
+    await expect(lint('/frozen', { timeout: 500 }, 1000)).rejects.toThrow(/did not respond within 1000ms/);
   });
 });

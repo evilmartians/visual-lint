@@ -33,7 +33,7 @@ The linter opens a page, waits for the load event and then until the network has
 
 - `--wait-for <selector>` also waits until the CSS selector matches an element. Use it when content appears with no request in flight, or to be sure a particular part has rendered. The selector applies to every URL of the run. If it never matches, the run fails.
 - `--wait-timeout <ms>` limits each wait. The default is 15000.
-- A page that keeps a request open (long polling, server-sent events) never goes idle. It is measured when the wait times out, and the report has a warning for that page. For such a page, pass `--no-wait-idle` to skip the network wait, together with a `--wait-for` selector so the linter still knows when the page is ready.
+- A page that keeps a request open (long polling) never goes idle. It is measured when the wait times out, and the report has a warning for that page. For such a page, pass `--no-wait-idle` to skip the network wait, together with a `--wait-for` selector so the linter still knows when the page is ready.
 
 ## Use in another project's GitHub Actions
 

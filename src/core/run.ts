@@ -29,9 +29,16 @@ export interface RunOptions {
   minConfidence?: Confidence;
   /** Merge issues that share a root cause. Default: true. */
   group?: boolean;
+  /** Limit for measuring one state, in milliseconds. Default: 30000. */
+  stateTimeout?: number;
   /** Reuse a browser. Otherwise one is launched and closed. */
   browser?: Browser;
 }
+
+const DEFAULT_STATE_TIMEOUT = 30_000;
+
+/** How long to wait for fonts, in milliseconds, before measuring without them. */
+const FONT_TIMEOUT = 5_000;
 
 export async function run(options: RunOptions): Promise<RunResult> {
   const { source, rules } = options;
@@ -39,12 +46,13 @@ export async function run(options: RunOptions): Promise<RunResult> {
   const axes = resolveAxes(rules, options.axes);
   const collectors = resolveCollectors(rules, options.collectors);
   const states = planStates(axes);
+  const stateTimeout = options.stateTimeout ?? DEFAULT_STATE_TIMEOUT;
 
   const browser = options.browser ?? (await chromium.launch());
   try {
     const targets: TargetResult[] = [];
     for (const target of await source.targets()) {
-      const result = await runTarget(browser, target, rules, axes, collectors, states);
+      const result = await runTarget(browser, target, rules, axes, collectors, states, stateTimeout);
       result.issues = result.issues.filter(
         (issue) => confidenceRank(issue.confidence) >= confidenceRank(minConfidence),
       );
@@ -73,6 +81,7 @@ async function runTarget(
   axes: Axis[],
   collectors: Collector<any>[],
   states: State[],
+  stateTimeout: number,
 ): Promise<TargetResult> {
   const context = await browser.newContext({ deviceScaleFactor: 1 });
   try {
@@ -84,12 +93,31 @@ async function runTarget(
     await target.open(page, { warn: (message) => warnings.push(message) });
 
     const observations: Observation[] = [];
-    for (const state of states) {
+    let waitForFonts = true;
+    const observe = async (state: State): Promise<Observation> => {
       await applyState(page, axes, state);
-      await settle(page);
+      const fontsReady = await settle(page, waitForFonts ? FONT_TIMEOUT : 0);
+      if (waitForFonts && !fontsReady) {
+        // Wait only once, not again in every state.
+        waitForFonts = false;
+        warnings.push(
+          `fonts were still loading after ${FONT_TIMEOUT}ms, so text may have been measured ` +
+            `in a fallback font`,
+        );
+      }
       const data: Record<string, unknown> = {};
       for (const collector of collectors) data[collector.id] = await collector.collect(page);
-      observations.push({ state, data });
+      return { state, data };
+    };
+    for (const state of states) {
+      observations.push(
+        // Calls into a page whose script never yields would otherwise wait forever.
+        await withTimeout(
+          observe(state),
+          stateTimeout,
+          `${target.id}: the page did not respond within ${stateTimeout}ms at ${state.id}`,
+        ),
+      );
     }
 
     const findings: Finding[] = [];
@@ -120,12 +148,31 @@ async function applyState(page: Page, axes: Axis[], state: State): Promise<void>
   for (const axis of axes) await axis.apply(page, state.values[axis.id]);
 }
 
-/** Waits for fonts and for two frames, so layout reflects the new state. */
-async function settle(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    await document.fonts.ready;
+async function withTimeout<T>(work: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  });
+  try {
+    return await Promise.race([work, limit]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Waits for fonts, up to a limit, and for two frames, so layout reflects the
+ * new state. Returns whether the fonts had loaded.
+ */
+async function settle(page: Page, fontTimeout: number): Promise<boolean> {
+  return page.evaluate(async (limit) => {
+    const fontsReady = await Promise.race([
+      document.fonts.ready.then(() => true),
+      new Promise<boolean>((resolve) => setTimeout(() => resolve(false), limit)),
+    ]);
     await new Promise<void>((resolve) =>
       requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
     );
-  });
+    return fontsReady;
+  }, fontTimeout);
 }
