@@ -1,0 +1,25 @@
+README.md
+  s_eecfcc063671f7::t_b089fb4ce67557 85
+action.yml
+  s_eecfcc063671f7::t_9cb75243dc541e 25-28,84
+action/lint.sh
+  s_eecfcc063671f7::t_70a8d4529ac865 28
+docs/decisions/0014-long-text.md
+  s_eecfcc063671f7::t_aee29a8a913ba1 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "32b9928c68c7ce7a0720437d6f53d0775b88559e",
+  "prompts": {},
+  "sessions": {
+    "s_eecfcc063671f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab55b6a5-3f83-46ad-823e-74d23e3ae778",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
