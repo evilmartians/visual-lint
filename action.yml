@@ -22,6 +22,10 @@ inputs:
     description: 'Limit for each wait on a page, in milliseconds. Default: the CLI default.'
     required: false
     default: ''
+  long-text:
+    description: Also test every width with file paths, file names and URLs in the page replaced by long ones (experimental). Doubles the states.
+    required: false
+    default: 'false'
   min-confidence:
     description: 'Report issues at or above this level: high, medium or low.'
     required: false
@@ -77,6 +81,7 @@ runs:
         INPUT_WAIT_FOR: ${{ inputs.wait-for }}
         INPUT_WAIT_IDLE: ${{ inputs.wait-idle }}
         INPUT_WAIT_TIMEOUT: ${{ inputs.wait-timeout }}
+        INPUT_LONG_TEXT: ${{ inputs.long-text }}
         INPUT_MIN_CONFIDENCE: ${{ inputs.min-confidence }}
         INPUT_FAIL_ON_ISSUES: ${{ inputs.fail-on-issues }}
       run: '"${{ github.action_path }}/action/lint.sh"'

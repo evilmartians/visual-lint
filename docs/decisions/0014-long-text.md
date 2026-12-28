@@ -13,7 +13,7 @@ A layout can work with the data in a project's fixtures and break with real data
 - **Lengths are realistic:** paths and URLs grow to about 90–130 characters by adding folders, file names to at most 40.
 - **It is combined with the other axes.** Every width is tested with both texts, because a long path often breaks a layout only in a range of widths. This doubles the states.
 - **It is applied again after the page has settled**, because an app may render again when the width changes and restore its own text.
-- It is off by default: `--long-text` on the CLI, `combinedAxes: [textLength]` in the library.
+- It is off by default: `--long-text` on the CLI, `long-text: true` in the GitHub Action, `combinedAxes: [textLength]` in the library.
 
 ## Why
 
@@ -27,4 +27,3 @@ A layout can work with the data in a project's fixtures and break with real data
 - Paths inside a sentence, or split over several elements, are not lengthened.
 - An app that renders again later than two frames after a resize can still undo the change, without a warning.
 - A report does not say which text was changed.
-- The GitHub Action has no input for it yet.
