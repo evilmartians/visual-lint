@@ -25,6 +25,7 @@ if [ -n "$INPUT_WIDTHS" ]; then args+=(--widths "$INPUT_WIDTHS"); fi
 if [ -n "$INPUT_WAIT_FOR" ]; then args+=(--wait-for "$INPUT_WAIT_FOR"); fi
 if [ "$INPUT_WAIT_IDLE" = "false" ]; then args+=(--no-wait-idle); fi
 if [ -n "$INPUT_WAIT_TIMEOUT" ]; then args+=(--wait-timeout "$INPUT_WAIT_TIMEOUT"); fi
+if [ "$INPUT_LONG_TEXT" = "true" ]; then args+=(--long-text); fi
 
 set +e
 "$VISUAL_LINT" "${args[@]}" "${urls[@]}"

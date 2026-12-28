@@ -3,6 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { textLength } from './axes/text-length.ts';
 import { range, viewportWidthAxis } from './axes/viewport-width.ts';
 import { run } from './core/run.ts';
 import type { Confidence, Reporter } from './core/types.ts';
@@ -18,6 +19,7 @@ Options:
   --min-confidence <level> Report issues at or above: high, medium, low (default: high)
   --widths <spec>          Viewport widths: min:max:step or a comma list (default: 320:1440:40)
   --baseline-width <px>    Reference width (default: the largest tested width)
+  --long-text              Also test every width with long file paths and URLs (experimental)
   --rules <ids>            Comma list of rules to run (default: all)
   --wait-for <selector>    Also wait until this CSS selector matches, on every page
   --no-wait-idle           Do not wait for the network to go idle; for pages that keep a request open
@@ -75,6 +77,7 @@ async function main(): Promise<number> {
       'min-confidence': { type: 'string', default: 'high' },
       widths: { type: 'string', default: '320:1440:40' },
       'baseline-width': { type: 'string' },
+      'long-text': { type: 'boolean', default: false },
       rules: { type: 'string' },
       'wait-for': { type: 'string' },
       'wait-timeout': { type: 'string' },
@@ -125,6 +128,7 @@ async function main(): Promise<number> {
     }),
     rules,
     axes: [viewportWidthAxis({ values: widths, baseline })],
+    combinedAxes: values['long-text'] ? [textLength] : [],
     collectors: [reporter, ...outputs.map((output) => output.reporter)].flatMap(
       (candidate) => candidate.collectors ?? [],
     ),

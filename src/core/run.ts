@@ -23,6 +23,8 @@ export interface RunOptions {
   rules: Rule[];
   /** Replace an axis the rules use, matched by id, e.g. to test other widths. */
   axes?: Axis[];
+  /** Axes no rule asks for, each combined with every state of the other axes. */
+  combinedAxes?: Axis[];
   /** Extra collectors, typically those a reporter needs. */
   collectors?: Collector<any>[];
   /** Issues below this level are dropped. Default: "high". */
@@ -43,16 +45,18 @@ const FONT_TIMEOUT = 5_000;
 export async function run(options: RunOptions): Promise<RunResult> {
   const { source, rules } = options;
   const minConfidence = options.minConfidence ?? 'high';
-  const axes = resolveAxes(rules, options.axes);
+  const varied = resolveAxes(rules, options.axes);
+  const combined = options.combinedAxes ?? [];
+  const axes = [...varied, ...combined];
   const collectors = resolveCollectors(rules, options.collectors);
-  const states = planStates(axes);
+  const states = planStates(varied, combined);
   const stateTimeout = options.stateTimeout ?? DEFAULT_STATE_TIMEOUT;
 
   const browser = options.browser ?? (await chromium.launch());
   try {
     const targets: TargetResult[] = [];
     for (const target of await source.targets()) {
-      const result = await runTarget(browser, target, rules, axes, collectors, states, stateTimeout);
+      const result = await runTarget(browser, target, rules, axes, combined, collectors, states, stateTimeout);
       result.issues = result.issues.filter(
         (issue) => confidenceRank(issue.confidence) >= confidenceRank(minConfidence),
       );
@@ -79,6 +83,7 @@ async function runTarget(
   target: Target,
   rules: Rule[],
   axes: Axis[],
+  combined: Axis[],
   collectors: Collector<any>[],
   states: State[],
   stateTimeout: number,
@@ -104,6 +109,12 @@ async function runTarget(
           `fonts were still loading after ${FONT_TIMEOUT}ms, so text may have been measured ` +
             `in a fallback font`,
         );
+      }
+      if (combined.length > 0) {
+        // The page may have rendered again in response to the other axes, and
+        // undone what these did to its content.
+        await applyState(page, combined, state);
+        await settle(page, 0);
       }
       const data: Record<string, unknown> = {};
       for (const collector of collectors) data[collector.id] = await collector.collect(page);

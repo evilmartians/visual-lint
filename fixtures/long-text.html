@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: a layout that breaks only when its data is long</title>
+<!--
+  Expected: nothing with the text as written. With the text-length axis,
+  text-overflow on button.comment, also at the baseline width: the long path
+  squeezes the button, its label wraps, and its height is fixed.
+  The rows below the header handle a long path and must not be reported.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/20px system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .row { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 10px; border: 1px solid #d0d7de; background: #f6f8fa; }
+  p { overflow-wrap: anywhere; }
+  .path { font-family: ui-monospace, Menlo, monospace; }
+  .row button { height: 29px; padding: 0 8px; font: inherit; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; }
+  .header { overflow-wrap: anywhere; }
+  .header button { overflow-wrap: normal; }
+  .truncates .path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .breaks .path { min-width: 0; overflow-wrap: anywhere; }
+  .truncates button, .breaks button { flex-shrink: 0; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="row header">
+    <span class="path">src/Row.tsx</span>
+    <button class="comment">Comment on file</button>
+  </div>
+  <div class="row truncates"><span class="path">src/Row.tsx</span> <button>Open</button></div>
+  <div class="row breaks"><span class="path">https://example.com/orders</span> <button>Open</button></div>
+  <p>Prose that mentions src/ui/OrderRow.tsx, and/or a date such as 12/23/2026.</p>
+  <p class="plain">24/7</p>
+  <p class="extension">.css</p>
+  <p class="line">src/Row.tsx:14</p>
+  <pre>src/ui/OrderRow.tsx</pre>
+</main>
+</body>
+</html>

@@ -22,7 +22,7 @@ The first rules are about viewport width, and the first design made the width sw
 
 ## Consequences
 
-- Defects that appear only under a combination, such as narrow width together with large text, are not found. If that becomes important, the planner can be extended with explicit combinations.
+- Defects that appear only under a combination, such as narrow width together with large text, are not found. The exception is an axis passed as a combined axis: every state is repeated for its other values ([decision 0014](0014-long-text.md)).
 - Pages that fix their structure at load time by reading the window size are seen only in their baseline structure. See "How a target is captured" in [architecture.md](../architecture.md).
 - Each axis is responsible for summarizing where an issue occurs along it. The width axis produces ranges such as "320–480px".
 - Axis values can be overridden per run by passing an axis with the same ID.

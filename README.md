@@ -82,6 +82,7 @@ Replace the three `run` steps with whatever installs and starts your project. St
 | `wait-for` | none | A CSS selector that must match on every page before it is measured. See [When a page is measured](#when-a-page-is-measured). |
 | `wait-idle` | `true` | Wait for the network to go idle. Set to `false` for pages that keep a request open, and give `wait-for`. |
 | `wait-timeout` | `3000` | Limit for each wait on a page, in milliseconds. |
+| `long-text` | `false` | Also test every width with file paths, file names and URLs replaced by long ones. Experimental; doubles the states. See [decision 0014](docs/decisions/0014-long-text.md). |
 | `min-confidence` | `high` | Report issues at or above `high`, `medium` or `low`. |
 | `fail-on-issues` | `false` | Fail the step when issues are reported. A linter error always fails the step. |
 
