@@ -23,7 +23,7 @@ Terms are defined in [glossary.md](glossary.md).
 | Concept | Interface | Lives in | Built so far |
 |---|---|---|---|
 | Source | `targets()` returns a list of targets | `src/sources/` | `urls` |
-| Axis | `baseline`, `values`, `apply(page, value)`, `summarize()` | `src/axes/` | `viewport-width` |
+| Axis | `baseline`, `values`, `apply(page, value)`, `summarize()` | `src/axes/` | `viewport-width`, `text-length` |
 | Collector | `collect(page)` returns serializable data | `src/collectors/` | `layout` |
 | Rule | `collectors`, `axes`, `check(context)` returns findings | `src/rules/` | `element-protrusion`, `text-overflow`, `viewport-protrusion` |
 | Reporter | `collectors` (optional), `report(result, output)` | `src/reporters/` | `agent`, `json` |
@@ -73,7 +73,7 @@ The cost is that a page which decides its structure once at load time, by readin
 
 States are not a cross product of all axes. The plan is the baseline state plus one state per non-baseline value of each axis, with the other axes held at baseline. With one axis of 29 widths this is 29 states. With five axes of that size it is still about 140 states, not millions.
 
-Rules that need a specific combination of axes are not supported yet. See [decision 0005](decisions/0005-axes-and-states.md).
+A run can also have combined axes, such as `text-length`: every state is repeated for each of their other values. See decisions [0005](decisions/0005-axes-and-states.md) and [0014](decisions/0014-long-text.md).
 
 ## Open questions
 

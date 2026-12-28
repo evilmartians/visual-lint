@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { textLength } from '../src/axes/text-length.ts';
 import { summarizeNumeric, viewportWidthAxis } from '../src/axes/viewport-width.ts';
 import { aggregate } from '../src/core/aggregate.ts';
 import { group } from '../src/core/group.ts';
@@ -35,6 +36,18 @@ describe('planStates', () => {
       'viewport-width=320px,theme=light',
       'viewport-width=640px,theme=light',
       'viewport-width=1440px,theme=dark',
+    ]);
+  });
+});
+
+describe('planStates with a combined axis', () => {
+  it('repeats every state for its other values, after the original ones', () => {
+    const width = viewportWidthAxis({ values: [320], baseline: 1440 });
+    expect(planStates([width], [textLength]).map((state) => [state.id, state.isBaseline])).toEqual([
+      ['viewport-width=1440px,text-length=original', true],
+      ['viewport-width=320px,text-length=original', false],
+      ['viewport-width=1440px,text-length=long', false],
+      ['viewport-width=320px,text-length=long', false],
     ]);
   });
 });
