@@ -219,6 +219,9 @@ Things to know:
 ```sh
 pnpm test        # fixture-based integration tests and unit tests
 pnpm typecheck
+pnpm site        # build the website into site/dist
 ```
+
+The website shows what each rule catches, before and after a fix. It is deployed to GitHub Pages on every push to `main`. See [decision 0015](docs/decisions/0015-website.md).
 
 To add a rule, see "Writing a rule" in [docs/rules/README.md](docs/rules/README.md).

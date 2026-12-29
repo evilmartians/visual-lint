@@ -46,6 +46,7 @@ action.yml      GitHub Action that runs the CLI in another project's workflow
 action/         the action's install and lint scripts
 fixtures/       HTML pages with known bugs and known intentional overflows
 test/           fixture-based integration tests and unit tests
+site/           the website: an example page per rule, and the script that builds it
 docs/           this knowledge base
 ```
 

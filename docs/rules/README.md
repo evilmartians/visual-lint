@@ -30,3 +30,4 @@ These are ideas, not commitments. Each names the data it would need.
 2. Register it in `src/rules/index.ts`.
 3. Add a fixture that must trigger it, and add cases that must not trigger it to `fixtures/intentional-overflow.html` or a new negative fixture.
 4. Add `docs/rules/<id>.md`: what it detects, the heuristics, how confidence is assigned, and known gaps.
+5. Add `site/examples/<id>.html` and its fix in `site/examples.ts`. The website build fails without them.

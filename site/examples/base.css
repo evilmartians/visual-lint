@@ -1,0 +1,14 @@
+/* A bundled font keeps the layouts, and so the defects, the same on every OS. */
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  src: url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2');
+}
+* { box-sizing: border-box; }
+/* No page background: the website draws its own surface behind the screenshots. */
+body { margin: 0; padding: 32px 28px; color: #1c1c1f; font: 15px/20px Inter, sans-serif; }
+h1, p { margin: 0; }
+h1 { font-size: 17px; line-height: 24px; }
+p { color: #62626b; }
+button { font: 500 14px/20px Inter, sans-serif; color: #1c1c1f; background: #fff; border: 1px solid #c9c9d1; border-radius: 8px; }
+button.primary { color: #fff; background: #2f5bea; border-color: #2f5bea; }

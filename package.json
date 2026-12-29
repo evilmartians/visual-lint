@@ -14,12 +14,15 @@
   "scripts": {
     "visual-lint": "node src/cli.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "site": "node site/build.ts"
   },
   "dependencies": {
     "playwright": "^1.65.1"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/martian-mono": "^6.0.1",
     "@types/node": "^26.6.6",
     "typescript": "^7.0.2",
     "vitest": "^5.1.1"
