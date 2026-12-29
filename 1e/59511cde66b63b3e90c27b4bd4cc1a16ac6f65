@@ -1,0 +1,19 @@
+site/examples.ts
+  s_5d0e831728e390::t_d3a3596a0a7698 30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1e59511cde66b63b3e90c27b4bd4cc1a16ac6f65",
+  "prompts": {},
+  "sessions": {
+    "s_5d0e831728e390": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "428a53b0-d3b0-42f6-a6f0-794340d3c249",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
