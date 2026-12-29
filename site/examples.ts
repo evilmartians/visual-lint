@@ -27,8 +27,8 @@ export const examples: Record<string, Example> = {
   'text-overflow': {
     title: 'The label spills out of the button',
     width: 360,
-    before: 'The label wraps onto a second line, but the button stays the same height.',
-    after: 'The button grows taller to fit both lines of text.',
+    before: 'The label wraps, but the button stays the same height.',
+    after: 'The button grows taller to fit all the text.',
     selector: '.notice button',
     remove: 'height: 36px;\n    padding: 0 14px;',
     add: 'min-height: 36px;\n    padding: 7px 14px;',
