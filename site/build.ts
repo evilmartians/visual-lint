@@ -85,7 +85,6 @@ async function buildSection(browser: Browser, rule: Rule, example: Example): Pro
     rule,
     example,
     message: finding.message,
-    where: issue.where[viewportWidth.id],
     mark,
     before: await shoot(browser, url.href, before, example.width, `${rule.id}-before.png`),
     after: await shoot(browser, url.href, after, example.width, `${rule.id}-after.png`),

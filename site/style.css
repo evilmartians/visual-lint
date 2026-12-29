@@ -57,9 +57,7 @@ figcaption { max-width: 30em; margin-top: 14px; color: var(--soft); line-height:
 
 .message { margin-block: 10px 12px; font: 17px/1.45 var(--mono); letter-spacing: -.03em; }
 .message::first-letter { text-transform: uppercase; }
-.meta { color: var(--soft); font-size: 15px; line-height: 1.5; }
-.meta + .meta { margin-top: 4px; }
-.meta a { color: var(--ink); }
+.meta { font-size: 15px; line-height: 1.5; }
 pre { overflow-x: auto; margin-top: 10px; padding: 18px 20px; background: var(--panel); border-radius: 8px; font: 15px/1.7 var(--mono); }
 code { font: inherit; }
 del, ins { text-decoration: none; }

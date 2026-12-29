@@ -13,8 +13,6 @@ export interface RuleSection {
   example: Example;
   /** What the linter said about the example at the screenshot's width. */
   message: string;
-  /** Widths where the linter reports the example. */
-  where: string;
   /** The reported element, in the coordinates of the "before" screenshot. */
   mark: Rect;
   before: Shot;
@@ -73,7 +71,7 @@ function renderDiff({ selector, remove, add }: Example): string {
   ].join('\n');
 }
 
-function renderSection({ rule, example, message, where, mark, before, after }: RuleSection): string {
+function renderSection({ rule, example, message, mark, before, after }: RuleSection): string {
   const canvas = {
     width: Math.max(before.width, after.width),
     height: Math.max(before.height, after.height),
@@ -100,7 +98,6 @@ function renderSection({ rule, example, message, where, mark, before, after }: R
         <div>
           <h3>What the linter says</h3>
           <p class="message">${escape(message)}</p>
-          <p class="meta">Reported at ${escape(where)}. Shown at ${example.width}px.</p>
           <p class="meta"><a href="${REPO}/blob/main/docs/rules/${rule.id}.md">How ${rule.id} works</a></p>
         </div>
         <div>
