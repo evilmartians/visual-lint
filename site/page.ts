@@ -69,7 +69,7 @@ function renderSection({ rule, example, message, where, mark, before, after }: R
   return `
     <section id="${rule.id}">
       <header>
-        <h2>${escape(rule.description.replace(/\.$/, ''))}</h2>
+        <h2>${escape(example.title)}</h2>
         <p>${rule.id}</p>
       </header>
       <div class="pair">
@@ -90,7 +90,7 @@ function renderSection({ rule, example, message, where, mark, before, after }: R
           <p class="meta"><a href="${REPO}/blob/main/docs/rules/${rule.id}.md">How ${rule.id} works</a></p>
         </div>
         <div>
-          <h3>The fix</h3>
+          <h3>CSS fix</h3>
           <pre><code>${renderDiff(example)}</code></pre>
         </div>
       </div>
@@ -104,19 +104,19 @@ export function renderPage(sections: RuleSection[]): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>visual-lint rules</title>
-<meta name="description" content="A linter for rendered web pages. See what each rule catches, before and after the fix.">
+<meta name="description" content="See how visual-lint spots layout problems at different screen widths and how to fix them with CSS.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="top">
     <a class="github" href="${REPO}">GitHub</a>
     <h1>visual-lint</h1>
-    <p>A linter for rendered web pages. It opens a page in a real browser, tries it at many widths, and reports what looks broken. Here is what each rule catches.</p>
+    <p>visual-lint checks your page in a real browser at different screen widths. See which layout problems it catches and how to fix them with CSS.</p>
   </div>
   <main>${sections.map(renderSection).join('\n')}
   </main>
   <footer>
-    <p>Each screenshot on this page comes from a real run of the linter. <a href="${REPO}#readme">Set it up</a> for your own pages, or run it in <a href="${REPO}#use-in-another-projects-github-actions">GitHub Actions</a>.</p>
+    <p>visual-lint captured these screenshots while checking the examples. <a href="${REPO}#readme">Set it up</a> for your own pages, or run it in <a href="${REPO}#use-in-another-projects-github-actions">GitHub Actions</a>.</p>
     <p>Made by <a href="https://evilmartians.com">Evil Martians</a>.</p>
   </footer>
 </body>
