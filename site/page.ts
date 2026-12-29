@@ -29,6 +29,10 @@ function escape(text: string): string {
 
 const percent = (part: number, whole: number) => `${((part / whole) * 100).toFixed(3)}%`;
 
+/** An outlined circle with the given path inside. */
+const icon = (path: string) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="${path}"/></svg>`;
+
 /** Both screenshots of a pair are drawn on a canvas of the same size, so their scales match. */
 function renderShot(shot: Shot, canvas: { width: number; height: number }, viewport: number, alt: string, mark?: Rect): string {
   const box = (r: Rect) =>
@@ -74,12 +78,14 @@ function renderSection({ rule, example, message, where, mark, before, after }: R
       </header>
       <div class="pair">
         <figure class="before">
+          <h3>${icon('m15 9-6 6m0-6 6 6')}Before</h3>
           ${renderShot(before, canvas, example.width, example.before, mark)}
-          <figcaption><h3>Before</h3><p>${escape(example.before)}</p></figcaption>
+          <figcaption>${escape(example.before)}</figcaption>
         </figure>
         <figure class="after">
+          <h3>${icon('m8.5 12.5 2.5 2.5 5-5.5')}After</h3>
           ${renderShot(after, canvas, example.width, example.after)}
-          <figcaption><h3>After</h3><p>${escape(example.after)}</p></figcaption>
+          <figcaption>${escape(example.after)}</figcaption>
         </figure>
       </div>
       <div class="pair">
