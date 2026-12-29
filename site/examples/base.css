@@ -5,7 +5,8 @@
   src: url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2');
 }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 32px 28px; background: #fff; color: #1c1c1f; font: 15px/20px Inter, sans-serif; }
+/* No page background: the website draws its own surface behind the screenshots. */
+body { margin: 0; padding: 32px 28px; color: #1c1c1f; font: 15px/20px Inter, sans-serif; }
 h1, p { margin: 0; }
 h1 { font-size: 17px; line-height: 24px; }
 p { color: #62626b; }

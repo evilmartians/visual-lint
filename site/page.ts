@@ -33,19 +33,27 @@ const percent = (part: number, whole: number) => `${((part / whole) * 100).toFix
 const icon = (path: string) =>
   `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="${path}"/></svg>`;
 
+/** Room around an example that has no space of its own, in CSS pixels. */
+const MARGIN = 24;
+
 /** Both screenshots of a pair are drawn on a canvas of the same size, so their scales match. */
-function renderShot(shot: Shot, canvas: { width: number; height: number }, viewport: number, alt: string, mark?: Rect): string {
-  const box = (r: Rect) =>
-    `left:${percent(r.x, canvas.width)};top:${percent(r.y, canvas.height)};` +
-    `width:${percent(r.width, canvas.width)};height:${percent(r.height, canvas.height)}`;
-  const screenEdge =
-    canvas.width > viewport
-      ? `<span class="offscreen" style="left:${percent(viewport, canvas.width)}"><span>Off screen</span></span>`
-      : '';
+function renderShot(shot: Shot, content: { width: number; height: number }, viewport: number, alt: string, mark?: Rect): string {
+  // When the page scrolls sideways, show the screen itself, and what hangs off it.
+  const scrolls = content.width > viewport;
+  const margin = scrolls ? MARGIN : 0;
+  const canvas = { width: content.width + margin * 2, height: content.height + margin * 2 };
+  const box = (x: number, y: number, width: number, height: number) =>
+    `left:${percent(x + margin, canvas.width)};top:${percent(y + margin, canvas.height)};` +
+    `width:${percent(width, canvas.width)};height:${percent(height, canvas.height)}`;
+  const layers = [
+    scrolls && `<span class="screen" style="${box(0, 0, viewport, content.height)}"></span>`,
+    `<img src="${shot.file}" width="${shot.width}" height="${shot.height}" style="${box(0, 0, shot.width, shot.height)}" alt="${escape(alt)}">`,
+    scrolls && `<span class="offscreen" style="${box(viewport, 0, content.width - viewport, content.height)}">Off screen</span>`,
+    mark && `<span class="mark" style="${box(mark.x, mark.y, mark.width, mark.height)}"></span>`,
+  ];
   return `<div class="shot" style="aspect-ratio:${canvas.width}/${canvas.height}">
-          <img src="${shot.file}" width="${shot.width}" height="${shot.height}" style="width:${percent(shot.width, canvas.width)}" alt="${escape(alt)}">
-          ${screenEdge}${mark ? `<span class="mark" style="${box(mark)}"></span>` : ''}
-        </div>`;
+            ${layers.filter(Boolean).join('\n            ')}
+          </div>`;
 }
 
 /** The changed lines of the fix, with unchanged lines as context. */

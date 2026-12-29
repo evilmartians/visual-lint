@@ -48,7 +48,7 @@ async function shoot(browser: Browser, url: string, html: string, width: number,
       width: document.documentElement.scrollWidth,
       height: document.documentElement.scrollHeight,
     }));
-    await page.screenshot({ path: new URL(file, dist).pathname, fullPage: true });
+    await page.screenshot({ path: new URL(file, dist).pathname, fullPage: true, omitBackground: true });
     return { file, ...size };
   } finally {
     await page.close();
