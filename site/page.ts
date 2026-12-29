@@ -69,25 +69,25 @@ function renderSection({ rule, example, message, where, mark, before, after }: R
   return `
     <section id="${rule.id}">
       <header>
-        <h2>${rule.id}</h2>
-        <p>${escape(rule.description)}</p>
+        <h2>${escape(rule.description.replace(/\.$/, ''))}</h2>
+        <p>${rule.id}</p>
       </header>
       <div class="pair">
         <figure class="before">
-          <figcaption><strong>Before</strong> ${escape(example.before)}</figcaption>
           ${renderShot(before, canvas, example.width, example.before, mark)}
+          <figcaption><h3>Before</h3><p>${escape(example.before)}</p></figcaption>
         </figure>
         <figure class="after">
-          <figcaption><strong>After</strong> ${escape(example.after)}</figcaption>
           ${renderShot(after, canvas, example.width, example.after)}
+          <figcaption><h3>After</h3><p>${escape(example.after)}</p></figcaption>
         </figure>
       </div>
-      <div class="details">
+      <div class="pair">
         <div>
           <h3>What the linter says</h3>
           <p class="message">${escape(message)}</p>
-          <p>Reported at ${escape(where)}. The screenshots are ${example.width}px wide.</p>
-          <p><a href="${REPO}/blob/main/docs/rules/${rule.id}.md">How ${rule.id} works</a></p>
+          <p class="meta">Reported at ${escape(where)}. Shown at ${example.width}px.</p>
+          <p class="meta"><a href="${REPO}/blob/main/docs/rules/${rule.id}.md">How ${rule.id} works</a></p>
         </div>
         <div>
           <h3>The fix</h3>
