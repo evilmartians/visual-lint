@@ -1,0 +1,21 @@
+site/page.ts
+  s_8bed18e09646f9::t_9771854e1a0ab7 72,93,107,114,119
+site/examples.ts
+  s_8bed18e09646f9::t_9771854e1a0ab7 2,19,21-22,28,30-31,37,39-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e22155789027323731032ea7d218b9e7fe6f9ed5",
+  "prompts": {},
+  "sessions": {
+    "s_8bed18e09646f9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c06b-40e3-75c2-bf14-5d0bbfe5e860",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ivan Buryak <ivan.buryak@gmail.com>"
+    }
+  }
+}
