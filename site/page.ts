@@ -11,7 +11,7 @@ export interface Shot {
 export interface RuleSection {
   rule: Rule;
   example: Example;
-  /** What the linter said about the example at the screenshot's width. */
+  /** What the linter said about the example at the screenshot's width, as a sentence. */
   message: string;
   /** The reported element, in the coordinates of the "before" screenshot. */
   mark: Rect;

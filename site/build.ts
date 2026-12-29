@@ -4,7 +4,7 @@ import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import type { Browser } from 'playwright';
 import { builtinRules, run, viewportWidth } from '../src/index.ts';
-import type { Rect, Rule, TargetResult } from '../src/index.ts';
+import type { Finding, Rect, Rule, TargetResult } from '../src/index.ts';
 import { examples } from './examples.ts';
 import type { Example } from './examples.ts';
 import { renderPage } from './page.ts';
@@ -55,6 +55,13 @@ async function shoot(browser: Browser, url: string, html: string, width: number,
   }
 }
 
+/** The linter's message as a sentence. Most messages leave out the element, so name it. */
+function sentence({ message, subject }: Finding): string {
+  if (!message.startsWith('extends')) return message[0].toUpperCase() + message.slice(1);
+  const name = subject?.selector.split(' > ').at(-1) ?? 'The page';
+  return `${name} ${message}`;
+}
+
 async function buildSection(browser: Browser, rule: Rule, example: Example): Promise<RuleSection> {
   const url = new URL(`examples/${rule.id}.html`, site);
   const before = await readFile(url, 'utf8');
@@ -84,7 +91,7 @@ async function buildSection(browser: Browser, rule: Rule, example: Example): Pro
   return {
     rule,
     example,
-    message: finding.message,
+    message: sentence(finding),
     mark,
     before: await shoot(browser, url.href, before, example.width, `${rule.id}-before.png`),
     after: await shoot(browser, url.href, after, example.width, `${rule.id}-after.png`),
